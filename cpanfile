@@ -7,7 +7,6 @@ requires "Crypt::PK::RSA" => "0";
 requires "HTTP::Message" => "0";
 requires "HTTP::StructuredField" => "v0.0.3";
 requires "HTTP::Tiny" => "0";
-requires "Hash::MultiValue" => "0";
 requires "Hash::Ordered" => "0";
 requires "JSON" => "0";
 requires "List::Util" => "1.29";

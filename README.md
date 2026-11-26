@@ -63,7 +63,6 @@ This module lists the following modules as runtime dependencies:
 - [HTTP::Message](https://metacpan.org/pod/HTTP%3A%3AMessage)
 - [HTTP::StructuredField](https://metacpan.org/pod/HTTP%3A%3AStructuredField) version v0.0.3 or later
 - [HTTP::Tiny](https://metacpan.org/pod/HTTP%3A%3ATiny)
-- [Hash::MultiValue](https://metacpan.org/pod/Hash%3A%3AMultiValue)
 - [Hash::Ordered](https://metacpan.org/pod/Hash%3A%3AOrdered)
 - [JSON](https://metacpan.org/pod/JSON)
 - [List::Util](https://metacpan.org/pod/List%3A%3AUtil) version 1.29 or later

@@ -8,7 +8,6 @@ use Moo;
 use Carp qw( carp croak );
 use Crypt::PK::Ed25519;
 use Crypt::PK::RSA;
-use Hash::MultiValue;
 use Hash::Ordered;
 use HTTP::Message;
 use HTTP::StructuredField v0.0.3;
