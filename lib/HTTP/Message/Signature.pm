@@ -140,7 +140,7 @@ has signature_agent => (
     isa     => NonEmptyStr,
     builder => sub($self) {
         my $agent = join(",", $self->headers->header("signature-agent") );
-        if ( $agent =~ /\A \w+ = /ax ) {
+        if ( $agent =~ /\A [a-z\*][a-z0-1_\-\.\*]* = /ax ) {
             my ($key) = $self->headers->header("signature-agent-key") || $self->signature_labels;
             my $agents = $self->_parse_dict( ',', $agent );
             $agent = $agents->{ unquote($key) };

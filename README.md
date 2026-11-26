@@ -40,8 +40,10 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 
 # RECENT CHANGES
 
-Changes for version v0.0.3 (2026-11-19)
+Changes for version v0.0.3 (2026-11-26)
 
+- Bug Fixes
+    - Fixed the regex used to match dictionary keys.
 - Documentation
     - Added a section to KNOWN ISSUES about Content-Digests.
 

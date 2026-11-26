@@ -1,6 +1,9 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+  [Bug Fixes]
+  - Fixed the regex used to match dictionary keys.
+
   [Documentation]
   - Added a section to KNOWN ISSUES about Content-Digests.
 
