@@ -4,6 +4,7 @@
 requires "Carp" => "0";
 requires "Crypt::PK::Ed25519" => "0.089";
 requires "HTTP::Message" => "0";
+requires "HTTP::StructuredField" => "v0.0.3";
 requires "HTTP::Tiny" => "0";
 requires "Hash::MultiValue" => "0";
 requires "Hash::Ordered" => "0";
@@ -19,7 +20,6 @@ requires "Syntax::Keyword::Match" => "0";
 requires "Types::Common" => "0";
 requires "Types::URI" => "0";
 requires "URI" => "0";
-requires "constant" => "0";
 requires "experimental" => "0";
 requires "namespace::autoclean" => "0";
 requires "perl" => "v5.24.0";

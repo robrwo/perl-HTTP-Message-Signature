@@ -113,11 +113,6 @@ For more information, see [How to install CPAN modules](https://www.cpan.org/mod
 
 # SECURITY CONSIDERATIONS
 
-## Structured Fields
-
-The current version of this module uses regular expressions for splitting dictionary and parameter fields,
-rather than using an HTTP Structured Field (RFC 9651) parser.
-
 ## Trusted Agents
 
 Your application should use an allowed list of trusted agents, rather than attempt to verify arbitrary requests.
