@@ -42,6 +42,8 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 
 Changes for version v0.0.3 (2026-11-26)
 
+- Enhancements
+    - Changed the internals to use HTTP::libsfparse (via HTTP::StructuredField) for parsing structured fields.
 - Bug Fixes
     - Fixed the regex used to match dictionary keys.
 - Documentation
@@ -56,6 +58,7 @@ This module lists the following modules as runtime dependencies:
 - [Carp](https://metacpan.org/pod/Carp)
 - [Crypt::PK::Ed25519](https://metacpan.org/pod/Crypt%3A%3APK%3A%3AEd25519) version 0.089 or later
 - [HTTP::Message](https://metacpan.org/pod/HTTP%3A%3AMessage)
+- [HTTP::StructuredField](https://metacpan.org/pod/HTTP%3A%3AStructuredField) version v0.0.3 or later
 - [HTTP::Tiny](https://metacpan.org/pod/HTTP%3A%3ATiny)
 - [Hash::MultiValue](https://metacpan.org/pod/Hash%3A%3AMultiValue)
 - [Hash::Ordered](https://metacpan.org/pod/Hash%3A%3AOrdered)
@@ -71,7 +74,6 @@ This module lists the following modules as runtime dependencies:
 - [Types::Common](https://metacpan.org/pod/Types%3A%3ACommon)
 - [Types::URI](https://metacpan.org/pod/Types%3A%3AURI)
 - [URI](https://metacpan.org/pod/URI)
-- [constant](https://metacpan.org/pod/constant)
 - [experimental](https://metacpan.org/pod/experimental)
 - [namespace::autoclean](https://metacpan.org/pod/namespace%3A%3Aautoclean)
 - [perl](https://metacpan.org/pod/perl) version v5.24.0 or later
