@@ -1,6 +1,9 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+  [Enhancements]
+  - Changed the internals to use HTTP::libsfparse (via HTTP::StructuredField) for parsing structured fields.
+
   [Bug Fixes]
   - Fixed the regex used to match dictionary keys.
 
