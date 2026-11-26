@@ -28,7 +28,7 @@ use experimental qw( lexical_subs signatures );
 
 use namespace::autoclean;
 
-our $VERSION = 'v0.0.3';
+our $VERSION = 'v0.0.4';
 
 =head1 SYNOPSIS
 
