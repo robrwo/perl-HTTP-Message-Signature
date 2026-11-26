@@ -44,6 +44,8 @@ Changes for version v0.0.3 (2026-11-26)
 
 - Enhancements
     - Changed the internals to use HTTP::libsfparse (via HTTP::StructuredField) for parsing structured fields.
+    - Added support for the rsa-pss-sha512 algorithm.
+    - The public key is checked if it corresponds to the algorithm.
 - Bug Fixes
     - Fixed the regex used to match dictionary keys.
 - Documentation
@@ -56,13 +58,14 @@ See the `Changes` file for more details.
 This module lists the following modules as runtime dependencies:
 
 - [Carp](https://metacpan.org/pod/Carp)
-- [Crypt::PK::Ed25519](https://metacpan.org/pod/Crypt%3A%3APK%3A%3AEd25519) version 0.089 or later
+- [Crypt::PK::Ed25519](https://metacpan.org/pod/Crypt%3A%3APK%3A%3AEd25519)
+- [Crypt::PK::RSA](https://metacpan.org/pod/Crypt%3A%3APK%3A%3ARSA)
 - [HTTP::Message](https://metacpan.org/pod/HTTP%3A%3AMessage)
 - [HTTP::StructuredField](https://metacpan.org/pod/HTTP%3A%3AStructuredField) version v0.0.3 or later
 - [HTTP::Tiny](https://metacpan.org/pod/HTTP%3A%3ATiny)
 - [Hash::MultiValue](https://metacpan.org/pod/Hash%3A%3AMultiValue)
 - [Hash::Ordered](https://metacpan.org/pod/Hash%3A%3AOrdered)
-- [JSON::MaybeXS](https://metacpan.org/pod/JSON%3A%3AMaybeXS)
+- [JSON](https://metacpan.org/pod/JSON)
 - [List::Util](https://metacpan.org/pod/List%3A%3AUtil) version 1.29 or later
 - [MIME::Base64](https://metacpan.org/pod/MIME%3A%3ABase64)
 - [Moo](https://metacpan.org/pod/Moo)

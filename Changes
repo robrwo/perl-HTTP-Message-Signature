@@ -4,6 +4,10 @@ Revision history for {{ $dist->name }}:
   [Enhancements]
   - Changed the internals to use HTTP::libsfparse (via HTTP::StructuredField) for parsing structured fields.
 
+  - Added support for the rsa-pss-sha512 algorithm.
+
+  - The public key is checked if it corresponds to the algorithm.
+
   [Bug Fixes]
   - Fixed the regex used to match dictionary keys.
 

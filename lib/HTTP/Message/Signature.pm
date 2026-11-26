@@ -6,13 +6,14 @@ use v5.24;
 use Moo;
 
 use Carp qw( carp croak );
-use Crypt::PK::Ed25519 0.089;
+use Crypt::PK::Ed25519;
+use Crypt::PK::RSA;
 use Hash::MultiValue;
 use Hash::Ordered;
 use HTTP::Message;
 use HTTP::StructuredField v0.0.3;
 use HTTP::Tiny;
-use JSON::MaybeXS qw( decode_json );
+use JSON          qw( decode_json );
 use List::Util    1.29 qw( first pairmap );
 use MIME::Base64  qw( decode_base64 );
 use PerlX::Maybe  qw( maybe );
@@ -305,21 +306,34 @@ sub verify( $self, $label = undef ) {
     my $keyid = $input->params->get("keyid") or croak "no keyid was found in the signature-input";
     my $kid   = unquote( $keyid->value );
 
-    # TODO: add support for looking up keys from a cache based on agent URL and key id.
+    state $algs = {
+        "ed25519"        => { class => "Crypt::PK::Ed25519", key => { kty => "OKP", crv => "Ed25519" } },
+        "rsa-pss-sha512" => { class => "Crypt::PK::RSA", key => { kty => "RSA", alg => "PS512" }, hash => [qw/ SHA512 pss 64 /] },
+    };
+
+    my $alg  = eval { $input->params->get("alg")->value } or croak "missing alg parameter";
+    my $meta = $algs->{ $alg } or croak "unsupported algorithm";
 
     my $key = first { $_->{kid} eq $kid } $self->public_keys->{keys}->@*
       or croak "keyid '${kid}' was not found in the public keys";
 
-    croak "unsupposed algorithm" unless $key->{crv} eq "Ed25519";
+    # TODO: add support for looking up keys from a cache based on agent URL and key id, and alg
 
-    my $pk = Crypt::PK::Ed25519->new();
-    $pk->import_key($key);
+    for my $field ( keys $meta->{key}->%* ) {
+        $key->{$field} eq $meta->{key}{$field} or croak "keyid ${kid} is incompatible with ${alg}";
+    }
+
+    my $class = $meta->{class};
+
+    my @params = $meta->{hash} ? $meta->{hash}->@* : ();
+
+    my $pk = $class->new($key);
 
     my $sig = $self->signature_header->get($label)->value;
 
     my $base = $self->_generate_signature_base($label);
 
-    return $pk->verify_message( $sig, $base );
+    return $pk->verify_message( $sig, $base, @params );
 }
 
 sub _generate_signature_base( $self, $label ) {
@@ -441,7 +455,7 @@ sub BUILDARGS( $, @args ) {
 
 =head2 Signature Algorithms
 
-The current version only supports the "Ed25519" algorithm.
+The current version only supports the "ed25519" (EdDSA Using Curve edwards25519) and "rsa-pss-sha512" (RSASSA-PSS Using SHA-512) algorithms.
 
 =head2 Missing Signature-Agent headers
 

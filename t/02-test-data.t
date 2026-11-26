@@ -26,7 +26,7 @@ for my $case ( $data->@* ) {
 
     subtest $key->{kid} => sub {
 
-        skip_all "unsupported algorithm" unless $key->{kty} eq "OKP" && $key->{crv} eq "Ed25519";
+        # skip_all "unsupported algorithm" unless $key->{kty} eq "OKP" && $key->{crv} eq "Ed25519";
 
         my $req = HTTP::Request->new(
             GET => $case->{target_url},
