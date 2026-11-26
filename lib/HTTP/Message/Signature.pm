@@ -12,7 +12,7 @@ use Hash::Ordered;
 use HTTP::Message;
 use HTTP::StructuredField v0.0.3;
 use HTTP::Tiny;
-use JSON          qw( decode_json );
+use JSON          qw( decode_json ); # used by CryptX
 use List::Util    1.29 qw( first pairmap );
 use MIME::Base64  qw( decode_base64 );
 use PerlX::Maybe  qw( maybe );
