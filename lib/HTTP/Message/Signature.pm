@@ -455,7 +455,7 @@ sub BUILDARGS( $, @args ) {
 
 =head2 Signature Algorithms
 
-The current version only supports the "ed25519" (EdDSA Using Curve edwards25519) and "rsa-pss-sha512" (RSASSA-PSS Using SHA-512) algorithms.
+The current version only supports the "ed25519" and "rsa-pss-sha512" algorithms.
 
 =head2 Missing Signature-Agent headers
 
@@ -468,7 +468,7 @@ The current version of this module does not support multiple signatures.
 =head2 Content Digests
 
 The L</verify> method only checks the signature.
-If the signature includes a C<Content-Digest> header, then the digest of the message body will need to be validated separetely.
+If the signature includes a C<Content-Digest> header, then the digest of the message body will need to be validated separately.
 
 =head1 SECURITY CONSIDERATIONS
 
@@ -504,7 +504,7 @@ then see F<SECURITY.md> for instructions how to report security vulnerabilities.
 
 =begin :prelude
 
-=for stopwords Auth JWK
+=for stopwords Auth JWK pss rsa sha512
 
 =end :prelude
 
