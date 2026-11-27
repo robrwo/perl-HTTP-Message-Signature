@@ -16,7 +16,7 @@ use JSON          qw( decode_json ); # used by CryptX
 use List::Util    1.29 qw( first pairmap );
 use MIME::Base64  qw( decode_base64 );
 use PerlX::Maybe  qw( maybe );
-use Ref::Util     qw( is_plain_hashref );
+use Ref::Util     qw( is_blessed_ref is_plain_hashref );
 use String::Util  qw( trim unquote );
 use Syntax::Keyword::Match;
 use Types::Common qw( Bool HashRef InstanceOf NonEmptyStr PositiveInt );
@@ -142,6 +142,12 @@ Some agents may send a full URL.
 has signature_agent => (
     is      => 'lazy',
     isa     => NonEmptyStr,
+    coerce  => sub($uri) {
+        if (is_blessed_ref($uri) && $uri->isa("URI")) {
+            return $uri->scheme . "://" . $uri->authority;
+        }
+        return "$uri";
+    },
     builder => sub($self) {
         my $agent = join(",", $self->headers->header("signature-agent") );
         if ( $agent =~ /\A [a-z\*][a-z0-1_\-\.\*]* = /ax ) {

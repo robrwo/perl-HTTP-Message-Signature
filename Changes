@@ -6,6 +6,8 @@ Revision history for {{ $dist->name }}:
 
   - Changed the verify method to check expiration and creation times by default.
 
+  - The signature_agent attribute will coerce a URI.
+
   [Bug Fixes]
   - Bumped minimum version of HTTP::libsfparse to a non-broken version.
 
