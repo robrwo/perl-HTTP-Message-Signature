@@ -23,8 +23,8 @@ requires "URI" => "0";
 requires "experimental" => "0";
 requires "namespace::autoclean" => "0";
 requires "perl" => "v5.24.0";
-recommends "Cpanel::JSON::XS" => "4.82";
 recommends "HTTP::Tiny" => "0.096";
+recommends "JSON::XS" => "4.06";
 recommends "Plack::Request" => "0.99";
 recommends "Ref::Util::XS" => "0";
 recommends "Type::Tiny::XS" => "0";
@@ -59,6 +59,7 @@ on 'configure' => sub {
 };
 
 on 'configure' => sub {
+  suggests "Cpanel::JSON::XS" => "4.82";
   suggests "HTTP::Message" => "7.01";
   suggests "Plack::Request" => "1.0057";
   suggests "String::Util" => "1.36";
