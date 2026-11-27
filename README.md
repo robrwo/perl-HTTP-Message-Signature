@@ -40,16 +40,16 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 
 # RECENT CHANGES
 
-Changes for version v0.0.3 (2026-11-26)
+Changes for version v0.0.4 (2026-11-27)
 
-- Enhancements
-    - Changed the internals to use HTTP::libsfparse (via HTTP::StructuredField) for parsing structured fields.
-    - Added support for the rsa-pss-sha512 algorithm.
-    - The public key is checked if it corresponds to the algorithm.
+- Security
+    - Added max\_keys attribute to truncate public keys.
 - Bug Fixes
-    - Fixed the regex used to match dictionary keys.
-- Documentation
-    - Added a section to KNOWN ISSUES about Content-Digests.
+    - Removed unused prerequisite.
+- Enhancements
+    - Bumped minimum version of HTTP::libsfparse.
+- Tests
+    - Added more test data.
 
 See the `Changes` file for more details.
 
