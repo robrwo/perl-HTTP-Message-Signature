@@ -1,6 +1,14 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+  [Bug Fixes]
+  - Bumped minimum version of HTTP::libsfparse to a non-broken version.
+
+  [Documentation]
+  - Amended Changes.
+
+  [Tests]
+  - Report versions of additional prereqs of HTTP::libsfparse.
 
 v0.0.4    2026-11-27 12:43:51+00:00 Europe/London
   [Security]
@@ -9,8 +17,8 @@ v0.0.4    2026-11-27 12:43:51+00:00 Europe/London
   [Bug Fixes]
   - Removed unused prerequisite.
 
-  [Enhancements]
   - Bumped minimum version of HTTP::libsfparse.
+    (This was supposed to be an enhancement, but was broken.)
 
   [Tests]
   - Added more test data.

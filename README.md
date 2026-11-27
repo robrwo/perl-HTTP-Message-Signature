@@ -40,16 +40,14 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 
 # RECENT CHANGES
 
-Changes for version v0.0.4 (2026-11-27)
+Changes for version v0.0.5 (2026-11-27)
 
-- Security
-    - Added max\_keys attribute to truncate public keys.
 - Bug Fixes
-    - Removed unused prerequisite.
-- Enhancements
-    - Bumped minimum version of HTTP::libsfparse.
+    - Bumped minimum version of HTTP::libsfparse to a non-broken version.
+- Documentation
+    - Amended Changes.
 - Tests
-    - Added more test data.
+    - Report versions of additional prereqs of HTTP::libsfparse.
 
 See the `Changes` file for more details.
 
@@ -61,7 +59,7 @@ This module lists the following modules as runtime dependencies:
 - [Crypt::PK::Ed25519](https://metacpan.org/pod/Crypt%3A%3APK%3A%3AEd25519)
 - [Crypt::PK::RSA](https://metacpan.org/pod/Crypt%3A%3APK%3A%3ARSA)
 - [HTTP::Message](https://metacpan.org/pod/HTTP%3A%3AMessage)
-- [HTTP::StructuredField](https://metacpan.org/pod/HTTP%3A%3AStructuredField) version v0.0.4 or later
+- [HTTP::StructuredField](https://metacpan.org/pod/HTTP%3A%3AStructuredField) version v0.0.5 or later
 - [HTTP::Tiny](https://metacpan.org/pod/HTTP%3A%3ATiny)
 - [Hash::Ordered](https://metacpan.org/pod/Hash%3A%3AOrdered)
 - [JSON](https://metacpan.org/pod/JSON)
