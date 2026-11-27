@@ -307,17 +307,34 @@ sub is_expired($self) {
 
 =method verify
 
-  $sig->verify( $label ) or die "Signature ${label} is not verified";
+  $sig->verify( \%options ) or die "Signature did not verify";
 
 Returns true if the signature was verified.
 
-The C<$label> defaults to the first L</signature_labels> if omitted.
+Options contains the following:
+
+=over
+
+=item C<$label>
+
+This defaults to the first L</signature_labels> if omitted.
+
+=back
 
 =cut
 
-sub verify( $self, $label = undef ) {
+sub verify( $self, $options = undef ) {
 
-    ($label) = $self->signature_labels unless defined $label;
+    $options //= {};
+    $options = { label => $options } unless is_plain_hashref($options);
+
+    my $label = $options->{label};
+
+    unless (defined $label) {
+        ($label) = $self->signature_labels;
+        $options->{label} //= $label;
+    }
+
     my $input = $self->signature_input->get($label) or croak "signature-input label ${label} was not found";
 
     if ( $self->has_require_tag ) {
@@ -354,12 +371,14 @@ sub verify( $self, $label = undef ) {
 
     my $sig = $self->signature_header->get($label)->value;
 
-    my $base = $self->_generate_signature_base($label);
+    my $base = $self->_generate_signature_base($options);
 
     return $pk->verify_message( $sig, $base, @params );
 }
 
-sub _generate_signature_base( $self, $label ) {
+sub _generate_signature_base( $self, $options ) {
+
+    my $label = $options->{label};
 
     my @buffer;
 

@@ -1,6 +1,9 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+  [Enhancements]
+  - Verify accepts a hash reference with options.
+
   [Bug Fixes]
   - Bumped minimum version of HTTP::libsfparse to a non-broken version.
 

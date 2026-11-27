@@ -18,7 +18,7 @@ subtest "base from headers" => sub {
 
     ok my $sig = HTTP::Message::Signature->new( message => $res );
 
-    ok my $base = $sig->_generate_signature_base('sig1'), '_generate_signature_base';
+    ok my $base = $sig->_generate_signature_base( { label => 'sig1' } ), '_generate_signature_base';
 
     is $base, "\"\@authority\": example.com
 \"signature-agent\": \"https://example.com\"
@@ -42,7 +42,7 @@ subtest "base from PSGI" => sub {
 
     isa_ok $sig->message, 'Plack::Request';
 
-    ok my $base = $sig->_generate_signature_base('sig1'), '_generate_signature_base';
+    ok my $base = $sig->_generate_signature_base( { label => 'sig1' } ), '_generate_signature_base';
 
     is $base, "\"\@authority\": www.example.net
 \"signature-agent\": \"https://example.com\"
