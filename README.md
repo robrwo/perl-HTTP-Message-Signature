@@ -43,7 +43,8 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 Changes for version v0.0.5 (2026-11-27)
 
 - Enhancements
-    - Verify accepts a hash reference with options.
+    - Added an options hash reference to the verify method.
+    - Changed the verify method to check expiration and creation times by default.
 - Bug Fixes
     - Bumped minimum version of HTTP::libsfparse to a non-broken version.
 - Documentation

@@ -319,6 +319,14 @@ Options contains the following:
 
 This defaults to the first L</signature_labels> if omitted.
 
+=item C<check_expires>
+
+When true (by default), the expiration is checked.
+
+=item C<check_created>
+
+When true (by default), the created time is checked.
+
 =back
 
 Note: C<\%options> were added in v0.0.5.
@@ -339,6 +347,15 @@ sub verify( $self, $options = undef ) {
     }
 
     my $input = $self->signature_input->get($label) or croak "signature-input label ${label} was not found";
+
+    if ( $options->{check_expires} //= 1 ) {
+        croak "signature is expired" if $self->is_expired;
+    }
+
+    if ( $options->{check_created} //= 1 ) {
+        my $created = $self->signature_input->get("created");
+        croak "signature is postdated" if $created && $created > time;
+    }
 
     if ( $self->has_require_tag ) {
         my $check = $input->params->get("tag");

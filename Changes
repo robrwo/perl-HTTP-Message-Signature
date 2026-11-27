@@ -4,6 +4,8 @@ Revision history for {{ $dist->name }}:
   [Enhancements]
   - Added an options hash reference to the verify method.
 
+  - Changed the verify method to check expiration and creation times by default.
+
   [Bug Fixes]
   - Bumped minimum version of HTTP::libsfparse to a non-broken version.
 
