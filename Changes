@@ -4,6 +4,9 @@ Revision history for {{ $dist->name }}:
   [Bug Fixes]
   - Removed unused prerequisite.
 
+  [Tests]
+  - Added more test data.
+
 v0.0.3    2026-11-26 16:53:57+00:00 Europe/London
   [Enhancements]
   - Changed the internals to use HTTP::libsfparse (via HTTP::StructuredField) for parsing structured fields.
