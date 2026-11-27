@@ -38,6 +38,7 @@ on 'test' => sub {
   requires "Data::Dumper" => "0";
   requires "File::Spec" => "0";
   requires "HTTP::Request" => "0";
+  requires "HTTP::Response" => "0";
   requires "IO::Handle" => "0";
   requires "IPC::Open3" => "0";
   requires "JSON::MaybeXS" => "0";

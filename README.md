@@ -45,6 +45,7 @@ Changes for version v0.0.5 (2026-11-27)
 - Enhancements
     - Added an options hash reference to the verify method.
     - Changed the verify method to check expiration and creation times by default.
+    - Added support for verifying responses.
     - The signature\_agent attribute will coerce a URI.
 - Bug Fixes
     - Bumped minimum version of HTTP::libsfparse to a non-broken version.

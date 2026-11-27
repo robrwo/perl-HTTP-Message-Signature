@@ -333,6 +333,22 @@ When true (by default), the expiration is checked.
 
 When true (by default), the created time is checked.
 
+=item C<request>
+
+This is the L<HTTP::Request> object that was used for the L<HTTP::Response> that is being verified, e.g.
+
+    my $lwp = LWP::UserAgent->new(...);
+    my $req = HTTP::Request->new(...);
+    my $res = $lwp->request($req);
+
+    try {
+        HTTP::Message::Signature->new( message => $res )->verify( { request => $req } )
+          or die "signature failed";
+    }
+    catch (e) {
+        ...
+    }
+
 =back
 
 Note: C<\%options> were added in v0.0.5.
@@ -427,7 +443,7 @@ sub _generate_signature_base( $self, $options ) {
 
         my $name = unquote($field->value, braces => 1 );
         if ( substr($name, 0, 1) eq '@' ) {
-            _process_header_field( $self->_get_derived_field($field) );
+            _process_header_field( $self->_get_derived_field( $field, $options ) );
         }
         else {
 
@@ -457,48 +473,51 @@ sub _generate_signature_base( $self, $options ) {
     return join( "\n", @buffer );
 }
 
-sub _get_derived_field( $self, $field ) {
+sub _get_derived_field( $self, $field, $options ) {
 
     my $name = $field->value;
 
     # Note: HTTP::Message has uri_canonical but Plack::Request does not.
 
     state $handlers = {
-        '@status'     => sub( $message, $ ) { $message->code },
-        '@method'     => sub( $message, $ ) { $message->method },
-        '@target-uri' => sub( $message, $ ) { $message->uri },
-        '@authority'  => sub( $message, $ ) { $message->uri->authority },
-        '@scheme'     => sub( $message, $ ) { $message->uri->scheme },
-        '@path'       => sub( $message, $ ) { $message->uri->path },
-        '@query'      => sub( $message, $ ) {
+        '@status'     => sub( $message, $, $ ) { $message->code },
+        '@method'     => sub( $message, $, $ ) { $message->method },
+        '@target-uri' => sub( $message, $, $ ) { $message->uri },
+        '@authority'  => sub( $message, $, $ ) { $message->uri->authority },
+        '@scheme'     => sub( $message, $, $ ) { $message->uri->scheme },
+        '@path'       => sub( $message, $, $ ) { $message->uri->path },
+        '@query'      => sub( $message, $, $ ) {
             my $query = $message->uri_canonical->query;
             if ( defined $query ) {
                 return '?' . $query;
             }
             return undef;
         },
-        '@query-param' => sub( $message, $param ) {
-            if ( my ($name) = $param =~ /\A name = " ((?:\w+-)*\w+) " \z/ax ) {
-
-                # Note: RFC 9421 Sec 2.2.8 says named parameters with multiple values must not be included
-                my @values = $message->uri->query_param($name);
-                croak "multipe query-param values for '${name}'" if @values > 1;
-                return $values[0];
-            }
-        },
+        '@query-param' => sub( $message, $, $params ) {
+                if ( my ($key) = $params->keys ) {
+                    # Note: RFC 9421 Sec 2.2.8 says named parameters with multiple values must not be included
+                    my @values = $message->uri->query_param($key);
+                    croak "multipe query-param values for '${key}'" if @values > 1;
+                    return $values[0];
+                }
+        }
     };
 
     croak "unsupported field ${name}" unless exists $handlers->{$name};
 
-    my $quoted = "\"${name}\"";
+    my $quoted  = "\"${name}\"";
+    my $message = $self->message;
 
     my ($param, @extra) = $field->params->keys;
     if ( defined $param ) {
         croak "extra parameters in field ${name}" if @extra;
         $quoted .= ";" . unquote($param);
+        if ($self->is_response && $param eq "req") {
+            $message = $options->{request};
+        }
     }
 
-    return ( maybe $quoted => $handlers->{$name}->( $self->message, $param ) );
+    return ( maybe $quoted => $handlers->{$name}->( $message, $options, $field->params ) );
 }
 
 =for Pod::Coverage BUILDARGS
