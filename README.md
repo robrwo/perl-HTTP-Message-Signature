@@ -15,22 +15,42 @@ See also ["KNOWN ISSUES"](#known-issues) and ["SECURITY CONSIDERATIONS"](#securi
 ```perl
 use HTTP::Message::Signature;
 
+# To verify a request
+
 try {
 
     my $sig = HTTP::Message::Signature->new(
-        message     => $request,         # HTTP::Request, Plack::Request or PSGI env hash
+        request     => $request,         # HTTP::Message, Plack::Request or PSGI env hash
         require_tag => 'web-bot-auth',
     );
-
-    $sig->is_expired and die "expired signature";
 
     $sig->verify or die "bad signature";
 
 }
 catch ($e) {
-
     ...
+}
 
+# To verify a response
+
+use LWP::UserAgent;
+
+my $agent    = LWP::UserAgent->new(...);
+my $request  = HTTP::Request->new(...);
+my $response = $agent->request($request);
+
+try {
+
+    my $sig = HTTP::Message::Signature->new(
+        response => $response,
+        request  => $request,
+    );
+
+    $sig->verify or die "bad signature";
+
+}
+catch (e) {
+    ...
 }
 ```
 
@@ -47,6 +67,7 @@ Changes for version v0.0.5 (2026-11-27)
     - Changed the verify method to check expiration and creation times by default.
     - Added support for verifying responses.
     - The signature\_agent attribute will coerce a URI.
+    - Added alias request and response constructor attributes.
 - Bug Fixes
     - Bumped minimum version of HTTP::libsfparse to a non-broken version.
 - Documentation

@@ -70,13 +70,13 @@ subtest "base from response headers" => sub {
     );
 
     ok my $sig = HTTP::Message::Signature->new(
-        message => $res,
-        signature_agent => $req->uri,
+        request  => $req,
+        response => $res,
     );
 
     ok $sig->is_response, "is_response";
 
-    ok my $base = $sig->_generate_signature_base( { label => 'binding0', request => $req } ), '_generate_signature_base';
+    ok my $base = $sig->_generate_signature_base( { label => 'binding0' } ), '_generate_signature_base';
 
     is $base, "\"\@authority\";req: http-message-signatures-example.research.cloudflare.com
 \"\@signature-params\": (\"\@authority\";req);created=1795807676;keyid=\"poqkLGiymh_W0uP6PZFw-dvez3QJT5SolqXBCW38r0U\";alg=\"ed25519\";expires=1795807976;tag=\"http-message-signatures-directory\"";

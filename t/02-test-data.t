@@ -43,7 +43,7 @@ for my $test ( "web_bot_auth_architecture_v1.json", "web_bot_auth_architecture_v
             );
 
             ok my $sig = HTTP::Message::Signature->new(
-                message     => $req,
+                request     => $req,
                 public_keys => { keys => [$key] },
                 require_tag => 'web-bot-auth',
             );

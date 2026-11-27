@@ -10,6 +10,8 @@ Revision history for {{ $dist->name }}:
 
   - The signature_agent attribute will coerce a URI.
 
+  - Added alias request and response constructor attributes.
+
   [Bug Fixes]
   - Bumped minimum version of HTTP::libsfparse to a non-broken version.
 

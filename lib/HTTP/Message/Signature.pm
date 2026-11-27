@@ -36,23 +36,44 @@ our $VERSION = 'v0.0.5';
 
     use HTTP::Message::Signature;
 
+    # To verify a request
+
     try {
 
         my $sig = HTTP::Message::Signature->new(
-            message     => $request,         # HTTP::Request, Plack::Request or PSGI env hash
+            request     => $request,         # HTTP::Message, Plack::Request or PSGI env hash
             require_tag => 'web-bot-auth',
         );
-
-        $sig->is_expired and die "expired signature";
 
         $sig->verify or die "bad signature";
 
     }
     catch ($e) {
-
         ...
+    }
+
+    # To verify a response
+
+    use LWP::UserAgent;
+
+    my $agent    = LWP::UserAgent->new(...);
+    my $request  = HTTP::Request->new(...);
+    my $response = $agent->request($request);
+
+    try {
+
+        my $sig = HTTP::Message::Signature->new(
+            response => $response,
+            request  => $request,
+        );
+
+        $sig->verify or die "bad signature";
 
     }
+    catch (e) {
+        ...
+    }
+
 
 =head1 STATUS
 
@@ -75,6 +96,8 @@ This is an L<HTTP::Message> or a L<Plack::Request>.
 Note that you can pass a L<PSGI> environment hash reference to the constructor.
 
 This is required.
+
+One may also use C<response> or C<request> in the constructor.
 
 =cut
 
@@ -114,6 +137,18 @@ has is_response => (
     init_arg => undef,
 );
 
+=attr request
+
+An L<HTTP::Request>. This is the corresponding request to a response in L</message>.
+
+=cut
+
+has request => (
+    is        => 'ro',
+    isa       => InstanceOf [qw/ HTTP::Request /],
+    predicate => 1,
+);
+
 =attr user_agent
 
 The user agent used for requesting keys.
@@ -149,7 +184,10 @@ has signature_agent => (
         return "$uri";
     },
     builder => sub($self) {
-        my $agent = join(",", $self->headers->header("signature-agent") );
+        my $agent = join(",", $self->headers->header("signature-agent") // "" );
+        if ( !$agent && $self->is_response ) {
+            return $self->request->uri;
+        }
         if ( $agent =~ /\A [a-z\*][a-z0-1_\-\.\*]* = /ax ) {
             my ($key) = $self->headers->header("signature-agent-key") || $self->signature_labels;
             my $agents = HTTP::StructuredField->parse_dictionary(  $agent );
@@ -333,22 +371,6 @@ When true (by default), the expiration is checked.
 
 When true (by default), the created time is checked.
 
-=item C<request>
-
-This is the L<HTTP::Request> object that was used for the L<HTTP::Response> that is being verified, e.g.
-
-    my $lwp = LWP::UserAgent->new(...);
-    my $req = HTTP::Request->new(...);
-    my $res = $lwp->request($req);
-
-    try {
-        HTTP::Message::Signature->new( message => $res )->verify( { request => $req } )
-          or die "signature failed";
-    }
-    catch (e) {
-        ...
-    }
-
 =back
 
 Note: C<\%options> were added in v0.0.5.
@@ -512,9 +534,8 @@ sub _get_derived_field( $self, $field, $options ) {
     if ( defined $param ) {
         croak "extra parameters in field ${name}" if @extra;
         $quoted .= ";" . unquote($param);
-        if ($self->is_response && $param eq "req") {
-            # TODO: there should be a request attribute that is used as a fallback
-            $message = $options->{request};
+        if ( $param eq "req" ) {
+            $message = $self->request;
         }
     }
 
@@ -528,6 +549,13 @@ sub _get_derived_field( $self, $field, $options ) {
 sub BUILDARGS( $, @args ) {
 
     my %args = @args == 1 && is_plain_hashref( $args[0] ) ? $args[0]->%* : @args;
+
+    if (my $res = $args{response}) {
+        $args{message} = $res;
+    }
+    elsif (my $req = $args{request}) {
+        $args{message} = $req;
+    }
 
     my $message = $args{message};
     if ( is_plain_hashref($message) ) {
