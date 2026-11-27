@@ -31,7 +31,7 @@ use experimental qw( lexical_subs signatures );
 
 use namespace::autoclean;
 
-our $VERSION = 'v0.0.5';
+our $VERSION = 'v0.1.0';
 
 =head1 SYNOPSIS
 
@@ -420,7 +420,7 @@ When true (by default), the created time is checked.
 
 =back
 
-Note: C<\%options> were added in v0.0.5.
+Note: C<\%options> were added in v0.1.0.
 The C<label> was passed as the second argument in earlier versions,
 
 =cut
