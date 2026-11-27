@@ -19,7 +19,7 @@ use PerlX::Maybe  qw( maybe );
 use Ref::Util     qw( is_plain_hashref );
 use String::Util  qw( trim unquote );
 use Syntax::Keyword::Match;
-use Types::Common qw( Bool HashRef InstanceOf NonEmptyStr  );
+use Types::Common qw( Bool HashRef InstanceOf NonEmptyStr PositiveInt );
 use Types::URI    qw( Uri );
 use URI;
 
@@ -249,8 +249,29 @@ has public_keys => (
     is      => 'lazy',
     isa     => HashRef,       # TODO make strict validation optional
     builder => sub($self) {
-        return decode_json( $self->public_keys_json );
+        my $pks = decode_json( $self->public_keys_json );
+        my $max = $self->max_keys;
+        if ( defined $pks->{keys}[$max] ) {
+            splice( $pks->{keys}->@*, $max );
+            carp "public_keys truncated to the first ${max} keys";
+        }
+        return $pks;
     },
+);
+
+
+=attr max_keys
+
+This is the maximum number of public keys that will be processed.
+
+This is only enforced when setting keys through L</public_keys_json>.
+
+=cut
+
+has max_keys => (
+    is      => 'ro',
+    isa     => PositiveInt,
+    default => 100,
 );
 
 =attr require_tag

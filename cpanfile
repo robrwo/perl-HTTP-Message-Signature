@@ -44,6 +44,7 @@ on 'test' => sub {
   requires "Module::Metadata" => "0";
   requires "Path::Tiny" => "0";
   requires "Test2::Tools::Exception" => "0";
+  requires "Test2::Tools::Warnings" => "0";
   requires "Test2::V0" => "0";
   requires "Test::More" => "0";
   requires "strict" => "0";

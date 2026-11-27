@@ -1,6 +1,9 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+  [Security]
+  - Added max_keys attribute to truncate public keys.
+
   [Bug Fixes]
   - Removed unused prerequisite.
 
