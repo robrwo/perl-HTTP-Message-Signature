@@ -321,6 +321,9 @@ This defaults to the first L</signature_labels> if omitted.
 
 =back
 
+Note: C<\%options> were added in v0.0.5.
+The C<label> was passed as the second argument in earlier versions,
+
 =cut
 
 sub verify( $self, $options = undef ) {
