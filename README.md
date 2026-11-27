@@ -58,26 +58,6 @@ catch (e) {
 
 This module supports verifying HTTP Message Signatures (RFC 9421), notably those used for Web Bot Authentication.
 
-# RECENT CHANGES
-
-Changes for version v0.1.0 (2026-11-27)
-
-- Enhancements
-    - Added an options hash reference to the verify method.
-    - Changed the verify method to check expiration and creation times by default.
-    - Added support for verifying responses.
-    - The signature\_agent attribute will coerce a URI.
-    - Added alias request and response constructor attributes.
-    - Added option to verify public keys when they are retrieved from the signatures-directory.
-- Bug Fixes
-    - Bumped minimum version of HTTP::libsfparse to a non-broken version.
-- Documentation
-    - Amended Changes.
-- Tests
-    - Report versions of additional prereqs of HTTP::libsfparse.
-
-See the `Changes` file for more details.
-
 # REQUIREMENTS
 
 This module lists the following modules as runtime dependencies:

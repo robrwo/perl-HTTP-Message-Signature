@@ -1,6 +1,8 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+
+v0.1.0    2026-11-27 21:42:02+00:00 Europe/London
   [Enhancements]
   - Added an options hash reference to the verify method.
 
