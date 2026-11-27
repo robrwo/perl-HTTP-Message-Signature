@@ -387,7 +387,7 @@ has require_tag => (
 
 Returns true if the signature is expired.
 
-This can be checked before verification to avoid the work of checking a signature.
+By default this is checked by L</verify> since v0.1.0.
 
 =cut
 
