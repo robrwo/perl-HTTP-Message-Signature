@@ -2,7 +2,7 @@ Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
   [Enhancements]
-  - Verify accepts a hash reference with options.
+  - Added an options hash reference to the verify method.
 
   [Bug Fixes]
   - Bumped minimum version of HTTP::libsfparse to a non-broken version.
