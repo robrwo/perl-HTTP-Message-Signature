@@ -7,6 +7,9 @@ Revision history for {{ $dist->name }}:
   [Bug Fixes]
   - Removed unused prerequisite.
 
+  [Enhancements]
+  - Bumped minimum version of HTTP::libsfparse.
+
   [Tests]
   - Added more test data.
 
