@@ -322,6 +322,9 @@ When true, the L</public_keys_json> will be verified when retrieved.
 
 This is false by default.
 
+The usefulness of this feature is debatable, since it is signed by the same keys that are served,
+and because the signature does not cover the HTTP body or a digest of it.
+
 =cut
 
 has verify_public_keys => (
