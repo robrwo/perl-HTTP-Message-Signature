@@ -142,6 +142,10 @@ has is_response => (
 
 An L<HTTP::Request>. This is the corresponding request to a response in L</message>.
 
+=attr has_request
+
+A predicate for request.
+
 =cut
 
 has request => (
