@@ -513,6 +513,7 @@ sub _get_derived_field( $self, $field, $options ) {
         croak "extra parameters in field ${name}" if @extra;
         $quoted .= ";" . unquote($param);
         if ($self->is_response && $param eq "req") {
+            # TODO: there should be a request attribute that is used as a fallback
             $message = $options->{request};
         }
     }
