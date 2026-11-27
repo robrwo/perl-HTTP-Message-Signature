@@ -315,7 +315,7 @@ Options contains the following:
 
 =over
 
-=item C<$label>
+=item C<label>
 
 This defaults to the first L</signature_labels> if omitted.
 
