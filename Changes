@@ -1,6 +1,8 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+
+v0.0.4    2026-11-27 12:43:51+00:00 Europe/London
   [Security]
   - Added max_keys attribute to truncate public keys.
 
