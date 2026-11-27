@@ -12,6 +12,8 @@ Revision history for {{ $dist->name }}:
 
   - Added alias request and response constructor attributes.
 
+  - Added option to verify public keys when they are retrieved from the signatures-directory.
+
   [Bug Fixes]
   - Bumped minimum version of HTTP::libsfparse to a non-broken version.
 

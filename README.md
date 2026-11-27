@@ -68,6 +68,7 @@ Changes for version v0.0.5 (2026-11-27)
     - Added support for verifying responses.
     - The signature\_agent attribute will coerce a URI.
     - Added alias request and response constructor attributes.
+    - Added option to verify public keys when they are retrieved from the signatures-directory.
 - Bug Fixes
     - Bumped minimum version of HTTP::libsfparse to a non-broken version.
 - Documentation
@@ -85,10 +86,11 @@ This module lists the following modules as runtime dependencies:
 - [Crypt::PK::Ed25519](https://metacpan.org/pod/Crypt%3A%3APK%3A%3AEd25519)
 - [Crypt::PK::RSA](https://metacpan.org/pod/Crypt%3A%3APK%3A%3ARSA)
 - [HTTP::Message](https://metacpan.org/pod/HTTP%3A%3AMessage)
+- [HTTP::Request](https://metacpan.org/pod/HTTP%3A%3ARequest)
 - [HTTP::StructuredField](https://metacpan.org/pod/HTTP%3A%3AStructuredField) version v0.0.5 or later
-- [HTTP::Tiny](https://metacpan.org/pod/HTTP%3A%3ATiny)
 - [Hash::Ordered](https://metacpan.org/pod/Hash%3A%3AOrdered)
 - [JSON](https://metacpan.org/pod/JSON)
+- [LWP::UserAgent](https://metacpan.org/pod/LWP%3A%3AUserAgent)
 - [List::Util](https://metacpan.org/pod/List%3A%3AUtil) version 1.29 or later
 - [MIME::Base64](https://metacpan.org/pod/MIME%3A%3ABase64)
 - [Moo](https://metacpan.org/pod/Moo)

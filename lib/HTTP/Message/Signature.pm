@@ -10,8 +10,9 @@ use Crypt::PK::Ed25519;
 use Crypt::PK::RSA;
 use Hash::Ordered;
 use HTTP::Message;
+use HTTP::Request;
 use HTTP::StructuredField v0.0.5;
-use HTTP::Tiny;
+use LWP::UserAgent;
 use JSON          qw( decode_json ); # used by CryptX
 use List::Util    1.29 qw( first pairmap );
 use MIME::Base64  qw( decode_base64 );
@@ -153,15 +154,15 @@ has request => (
 
 The user agent used for requesting keys.
 
-This is a L<HTTP::Tiny> object.
+This is a L<LWP::UserAgent> object.
 
 =cut
 
 has user_agent => (
     is      => 'lazy',
-    isa     => InstanceOf ['HTTP::Tiny'],
+    isa     => InstanceOf ['LWP::UserAgent'],
     builder => sub($self) {
-        return HTTP::Tiny->new;
+        return LWP::UserAgent->new;
     },
 );
 
@@ -267,20 +268,62 @@ has public_keys_json => (
     isa     => NonEmptyStr,
     builder => sub($self) {
 
-        # TODO: add support for caching keys by URL
-
         state $types = { map { $_ => 1 } qw[ application/http-message-signatures-directory+json application/json ] };
 
         my $uri = $self->signature_agent_uri;
         croak "agent_uri should be an https URL" unless $uri->scheme eq "https";
-        my $res =
-          $self->user_agent->get( "$uri", { headers => { 'Accept' => join( ",", keys $types->%* ) } } );
-        if ( $res->{success} && $types->{ $res->{headers}{'content-type'} } ) {
-            return $res->{content};
+
+        my $req = HTTP::Request->new(
+            GET => $uri,
+            [
+                Accept       => join( ",", keys $types->%* ),
+                'User-Agent' => sprintf( 'Perl-%s-%s', __PACKAGE__, $VERSION ),
+            ]
+        );
+
+        my $res = $self->user_agent->request($req);
+
+        if ( $res->is_success && $types->{ $res->content_type } ) {
+
+            if ( $self->verify_public_keys ) {
+
+                if ( $res->header("Signature-Input") && $res->header("Signature") ) {
+
+                    my $check = __PACKAGE__->new(
+                        request          => $req,
+                        response         => $res,
+                        require_tag      => "http-message-signatures-directory",
+                        public_keys_json => $res->decoded_content,
+                    );
+
+                    $check->verify or croak "signatures-directory was not signed";
+
+                }
+                else {
+                    carp "signatures-directory response was unsigned";
+                }
+
+            }
+
+            return $res->decoded_content;
         }
 
         croak "error retrieving ${uri}";
     }
+);
+
+=attr verify_public_keys
+
+When true, the L</public_keys_json> will be verified when retrieved.
+
+This is false by default.
+
+=cut
+
+has verify_public_keys => (
+    is      => 'ro',
+    isa     => Bool,
+    default => 0,
 );
 
 =attr public_keys
