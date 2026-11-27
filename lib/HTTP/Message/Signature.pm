@@ -23,6 +23,9 @@ use Types::Common qw( Bool HashRef InstanceOf NonEmptyStr  );
 use Types::URI    qw( Uri );
 use URI;
 
+# RECOMMEND PREREQ: Ref::Util::XS
+# RECOMMEND PREREQ: Type::Tiny::XS
+
 use experimental qw( lexical_subs signatures );
 
 use namespace::autoclean;
