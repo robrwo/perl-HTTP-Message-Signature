@@ -127,6 +127,14 @@ For more information, see [How to install CPAN modules](https://www.cpan.org/mod
 
 Your application should use an allowed list of trusted agents, rather than attempt to verify arbitrary requests.
 
+Even when only using keys provided by trusted agents, there are security settings to limit the processing of bad keys:
+
+- The ["user\_agent"](#user_agent) has a hardcoded `max_size` and `timeout` when downloading public keys.
+If you want to change these, you should pass a configured [LWP::UserAgent](https://metacpan.org/pod/LWP%3A%3AUserAgent) object.
+- ["max\_public\_keys\_json\_size"](#max_public_keys_json_size) is used to limit the decompressed size of downloaded public keys.
+- ["max\_keys"](#max_keys) is used to limit the number of keys in the decoded ["public\_keys"](#public_keys).
+- ["verify\_public\_keys"](#verify_public_keys) can be used to enable signature checks when downloading public keys.
+
 # SUPPORT
 
 Only the latest release of this module will be supported.

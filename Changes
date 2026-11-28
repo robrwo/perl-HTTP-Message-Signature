@@ -16,6 +16,8 @@ Revision history for {{ $dist->name }}:
 
   - Fix documentation for max_keys.
 
+  - Updated SECURITY CONSIDERATIONS to discuss security settings.
+
   [Tests]
   - Removed hard requirement for Plack in the tests.
 

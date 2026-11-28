@@ -662,6 +662,29 @@ If the signature includes a C<Content-Digest> header, then the digest of the mes
 
 Your application should use an allowed list of trusted agents, rather than attempt to verify arbitrary requests.
 
+Even when only using keys provided by trusted agents, there are security settings to limit the processing of bad keys:
+
+=over
+
+=item *
+
+The L</user_agent> has a hardcoded C<max_size> and C<timeout> when downloading public keys.
+If you want to change these, you should pass a configured L<LWP::UserAgent> object.
+
+=item *
+
+L</max_public_keys_json_size> is used to limit the decompressed size of downloaded public keys.
+
+=item *
+
+L</max_keys> is used to limit the number of keys in the decoded L</public_keys>.
+
+=item *
+
+L</verify_public_keys> can be used to enable signature checks when downloading public keys.
+
+=back
+
 =head1 SEE ALSO
 
 L<Web Bot Auth|https://datatracker.ietf.org/wg/webbotauth/about/>
