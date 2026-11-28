@@ -150,7 +150,7 @@ A predicate for request.
 
 has request => (
     is        => 'ro',
-    isa       => InstanceOf [qw/ HTTP::Request /],
+    isa       => InstanceOf [qw/ HTTP::Request Plack::Request /],
     predicate => 1,
 );
 

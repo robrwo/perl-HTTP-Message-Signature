@@ -4,6 +4,8 @@ Revision history for {{ $dist->name }}:
   [Bug Fixes]
   - @query changed to use uri, not uri_canonical.
 
+  - The request attribute updated to allow Plack::Request objects.
+
   [Documentation]
   - Updated description of is_expired and verify_public_keys.
 
