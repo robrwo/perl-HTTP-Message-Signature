@@ -43,6 +43,7 @@ on 'test' => sub {
   requires "JSON::MaybeXS" => "0";
   requires "Module::Metadata" => "0";
   requires "Path::Tiny" => "0";
+  requires "Test2::Require::Module" => "0";
   requires "Test2::Tools::Exception" => "0";
   requires "Test2::Tools::Warnings" => "0";
   requires "Test2::V0" => "0";
