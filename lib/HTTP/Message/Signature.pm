@@ -313,13 +313,27 @@ has public_keys_json => (
 
             }
 
-            $res->max_body_size(16384) unless $res->max_body_size;
+            $res->max_body_size( $self->max_public_keys_json_size );
 
             return $res->decoded_content;
         }
 
         croak "error retrieving ${uri}";
     }
+);
+
+=attr max_public_keys_json_size
+
+This is the maximum size that a decoded L</public_keys_json> is.
+
+In general it should be larger than the L</user_agent> C<max_size>.
+
+=cut
+
+has max_public_keys_json_size => (
+    is      => 'ro',
+    isa     => PositiveInt,
+    default => 16384,
 );
 
 =attr verify_public_keys
