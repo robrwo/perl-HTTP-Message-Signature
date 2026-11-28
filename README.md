@@ -60,8 +60,10 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 
 # RECENT CHANGES
 
+Changes for version v0.1.2 (2026-11-28)
 
 - Bug Fixes
+    - Fixed checks of created and expires paramaters, GH#2.
 
 See the `Changes` file for more details.
 

@@ -1,6 +1,8 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+  [Bug Fixes]
+  - Fixed checks of created and expires paramaters, GH#2.
 
 v0.1.1    2026-11-28 14:24:49+00:00 Europe/London
   [Security]

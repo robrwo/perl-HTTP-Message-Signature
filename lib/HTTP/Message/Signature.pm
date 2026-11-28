@@ -414,8 +414,10 @@ By default this is checked by L</verify> since v0.1.0.
 
 =cut
 
-sub is_expired($self) {
-    my $expires = $self->signature_input->get("expires") or return undef;
+sub is_expired( $self, $label = undef ) {
+    ($label) = $self->signature_labels unless defined $label;
+    my $input = $self->signature_input->get($label) or croak "signature-input label ${label} was not found";
+    my $expires = $input->params->get("expires") or return undef;
     return time > $expires->value;
 }
 
@@ -467,8 +469,8 @@ sub verify( $self, $options = undef ) {
     }
 
     if ( $options->{check_created} //= 1 ) {
-        my $created = $self->signature_input->get("created");
-        croak "signature is postdated" if $created && $created > time;
+        my $created = $input->params->get("created");
+        croak "signature is postdated" if $created && $created->value > time;
     }
 
     if ( $self->has_require_tag ) {
