@@ -408,9 +408,11 @@ has require_tag => (
 
 =method is_expired
 
-Returns true if the signature is expired.
+  $sig->is_expired($label);
 
-By default this is checked by L</verify> since v0.1.0.
+Returns true if the signature associated with that label is expired.
+
+By default this is checked by L</verify> since v0.1.0 unless the C<check_expires> option is false.
 
 =cut
 
