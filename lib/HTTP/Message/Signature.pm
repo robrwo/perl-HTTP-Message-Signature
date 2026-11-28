@@ -170,7 +170,7 @@ has user_agent => (
     is      => 'lazy',
     isa     => InstanceOf ['LWP::UserAgent'],
     builder => sub($self) {
-        return LWP::UserAgent->new( max_size => 4096, timeout => 10 );
+        return LWP::UserAgent->new( max_size => 8192, timeout => 10 );
     },
 );
 
