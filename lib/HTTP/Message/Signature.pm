@@ -160,7 +160,7 @@ The user agent used for requesting keys.
 
 This is a L<LWP::UserAgent> object.
 
-By default, the C<max_size> and C<timeout> are hardcoded.
+By default, the C<max_size> (8192) and C<timeout> (10 seconds) are hardcoded.
 
 If you want to override these values, use your own object.
 
