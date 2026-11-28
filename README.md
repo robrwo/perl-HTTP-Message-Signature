@@ -60,20 +60,8 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 
 # RECENT CHANGES
 
-Changes for version v0.1.1 (2026-11-28)
 
-- Security
-    - Added a default max\_size and timeout to the user\_agent that retrieves public keys. (CVE-2026-138258)
-    - The public\_key\_json decoder will set a max\_body\_size to max\_public\_keys\_json\_size. (CVE-2026-138259)
 - Bug Fixes
-    - @query changed to use uri, not uri\_canonical.
-    - The request attribute updated to allow Plack::Request objects.
-- Documentation
-    - Updated description of is\_expired and verify\_public\_keys.
-    - Fix documentation for max\_keys.
-    - Updated SECURITY CONSIDERATIONS to discuss security settings.
-- Tests
-    - Removed hard requirement for Plack in the tests.
 
 See the `Changes` file for more details.
 

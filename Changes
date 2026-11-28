@@ -1,6 +1,8 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+
+v0.1.1    2026-11-28 14:24:49+00:00 Europe/London
   [Security]
   - Added a default max_size and timeout to the user_agent that retrieves public keys. (CVE-2026-138258)
 
