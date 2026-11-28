@@ -369,9 +369,9 @@ This is only enforced when setting keys through L</public_keys_json> or L</publi
 =cut
 
 has max_keys => (
-    is      => 'lazy',
+    is      => 'ro',
     isa     => PositiveInt,
-    builder => sub($self) { return max( 8, int( $self->user_agent->max_size / 256 ) ) },
+    default => 100,
 );
 
 =attr require_tag
