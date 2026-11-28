@@ -559,7 +559,7 @@ sub _get_derived_field( $self, $field, $options ) {
         '@scheme'     => sub( $message, $, $ ) { $message->uri->scheme },
         '@path'       => sub( $message, $, $ ) { $message->uri->path },
         '@query'      => sub( $message, $, $ ) {
-            my $query = $message->uri_canonical->query;
+            my $query = $message->uri->query;
             if ( defined $query ) {
                 return '?' . $query;
             }

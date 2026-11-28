@@ -1,6 +1,9 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+  [Bug Fixes]
+  - @query changed to use uri, not uri_canonical.
+
   [Documentation]
   - Updated description of is_expired and verify_public_keys.
 
