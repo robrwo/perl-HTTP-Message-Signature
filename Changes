@@ -6,6 +6,8 @@ Revision history for {{ $dist->name }}:
 
   - max_keys is now based on user_agent max_size.
 
+  - The public_key_json decoder will set a max_body_size if it is unset.
+
   [Bug Fixes]
   - @query changed to use uri, not uri_canonical.
 

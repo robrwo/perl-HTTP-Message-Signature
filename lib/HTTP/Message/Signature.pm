@@ -9,7 +9,7 @@ use Carp qw( carp croak );
 use Crypt::PK::Ed25519;
 use Crypt::PK::RSA;
 use Hash::Ordered;
-use HTTP::Message;
+use HTTP::Message 6.41;
 use HTTP::Request;
 use HTTP::StructuredField v0.0.5;
 use LWP::UserAgent;
@@ -312,6 +312,8 @@ has public_keys_json => (
                 }
 
             }
+
+            $res->max_body_size(16384) unless $res->max_body_size;
 
             return $res->decoded_content;
         }

@@ -65,7 +65,7 @@ This module lists the following modules as runtime dependencies:
 - [Carp](https://metacpan.org/pod/Carp)
 - [Crypt::PK::Ed25519](https://metacpan.org/pod/Crypt%3A%3APK%3A%3AEd25519)
 - [Crypt::PK::RSA](https://metacpan.org/pod/Crypt%3A%3APK%3A%3ARSA)
-- [HTTP::Message](https://metacpan.org/pod/HTTP%3A%3AMessage)
+- [HTTP::Message](https://metacpan.org/pod/HTTP%3A%3AMessage) version 6.41 or later
 - [HTTP::Request](https://metacpan.org/pod/HTTP%3A%3ARequest)
 - [HTTP::StructuredField](https://metacpan.org/pod/HTTP%3A%3AStructuredField) version v0.0.5 or later
 - [Hash::Ordered](https://metacpan.org/pod/Hash%3A%3AOrdered)
