@@ -1,6 +1,9 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+  [Security]
+  - Added a default max_size and timeout to the user_agent that retrieves public keys.
+
   [Bug Fixes]
   - @query changed to use uri, not uri_canonical.
 

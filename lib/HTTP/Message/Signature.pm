@@ -160,13 +160,17 @@ The user agent used for requesting keys.
 
 This is a L<LWP::UserAgent> object.
 
+By default, the C<max_size> and C<timeout> are hardcoded.
+
+If you want to override these values, use your own object.
+
 =cut
 
 has user_agent => (
     is      => 'lazy',
     isa     => InstanceOf ['LWP::UserAgent'],
     builder => sub($self) {
-        return LWP::UserAgent->new;
+        return LWP::UserAgent->new( max_size => 4096, timeout => 10 );
     },
 );
 
