@@ -364,7 +364,7 @@ has public_keys => (
 
 This is the maximum number of public keys that will be processed.
 
-This is only enforced when setting keys through L</public_keys_json>.
+This is only enforced when setting keys through L</public_keys_json> or L</public_keys>.
 
 =cut
 

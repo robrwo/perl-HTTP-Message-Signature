@@ -16,6 +16,8 @@ Revision history for {{ $dist->name }}:
   [Documentation]
   - Updated description of is_expired and verify_public_keys.
 
+  - Fix documentation for max_keys.
+
   [Tests]
   - Removed hard requirement for Plack in the tests.
 
