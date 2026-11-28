@@ -415,8 +415,7 @@ By default this is checked by L</verify> since v0.1.0.
 =cut
 
 sub is_expired( $self, $label = undef ) {
-    ($label) = $self->signature_labels unless defined $label;
-    my $input = $self->signature_input->get($label) or croak "signature-input label ${label} was not found";
+    my $input = $self->_get_input_from_label( $label // $self->_get_default_label );
     my $expires = $input->params->get("expires") or return undef;
     return time > $expires->value;
 }
@@ -455,14 +454,8 @@ sub verify( $self, $options = undef ) {
     $options //= {};
     $options = { label => $options } unless is_plain_hashref($options);
 
-    my $label = $options->{label};
-
-    unless (defined $label) {
-        ($label) = $self->signature_labels;
-        $options->{label} //= $label;
-    }
-
-    my $input = $self->signature_input->get($label) or croak "signature-input label ${label} was not found";
+    my $label = $options->{label} //= $self->_get_default_label;
+    my $input = $self->_get_input_from_label($label);
 
     if ( $options->{check_expires} //= 1 ) {
         croak "signature is expired" if $self->is_expired;
@@ -512,6 +505,17 @@ sub verify( $self, $options = undef ) {
     return $pk->verify_message( $sig, $base, @params );
 }
 
+sub _get_default_label($self) {
+    my ($label) = $self->signature_labels;
+    croak "no labels found" unless defined $label;
+    return $label;
+ }
+
+sub _get_input_from_label( $self, $label ) {
+    my $input = $self->signature_input->get($label) or croak "signature-input label ${label} was not found";
+    return $input;
+}
+
 sub _generate_signature_base( $self, $options ) {
 
     my $label = $options->{label};
@@ -530,7 +534,7 @@ sub _generate_signature_base( $self, $options ) {
         push @buffer, $line;
     }
 
-    my $input = $self->signature_input->get($label) or croak "signature-input label ${label} was not found";
+    my $input = $self->_get_input_from_label($label);
     croak "label ${label} is not a list" unless $input->is_inner_list;
 
     for my $field ( $input->value->@* ) {
