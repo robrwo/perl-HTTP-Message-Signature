@@ -2,11 +2,11 @@ Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
   [Security]
-  - Added a default max_size and timeout to the user_agent that retrieves public keys.
+  - Added a default max_size and timeout to the user_agent that retrieves public keys. (CVE-2026-138258)
 
   - max_keys is now based on user_agent max_size.
 
-  - The public_key_json decoder will set a max_body_size if it is unset.
+  - The public_key_json decoder will set a max_body_size if it is unset. (CVE-2026-138259)
 
   [Bug Fixes]
   - @query changed to use uri, not uri_canonical.
@@ -44,7 +44,7 @@ v0.1.0    2026-11-27 21:42:02+00:00 Europe/London
 
 v0.0.4    2026-11-27 12:43:51+00:00 Europe/London
   [Security]
-  - Added max_keys attribute to truncate public keys.
+  - Added max_keys attribute to truncate public keys. (CVE-2026-138257)
 
   [Bug Fixes]
   - Removed unused prerequisite.
