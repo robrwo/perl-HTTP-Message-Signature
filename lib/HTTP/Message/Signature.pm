@@ -14,7 +14,7 @@ use HTTP::Request;
 use HTTP::StructuredField v0.0.5;
 use LWP::UserAgent;
 use JSON          qw( decode_json ); # used by CryptX
-use List::Util    1.29 qw( first pairmap );
+use List::Util    1.29 qw( first max pairmap );
 use MIME::Base64  qw( decode_base64 );
 use PerlX::Maybe  qw( maybe );
 use Ref::Util     qw( is_blessed_ref is_plain_hashref );
@@ -367,9 +367,9 @@ This is only enforced when setting keys through L</public_keys_json>.
 =cut
 
 has max_keys => (
-    is      => 'ro',
+    is      => 'lazy',
     isa     => PositiveInt,
-    default => 100,
+    builder => sub($self) { return max( 8, int( $self->user_agent->max_size / 256 ) ) },
 );
 
 =attr require_tag
