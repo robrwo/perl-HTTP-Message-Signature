@@ -293,6 +293,8 @@ has public_keys_json => (
 
         if ( $res->is_success && $types->{ $res->content_type } ) {
 
+            $res->max_body_size( $self->max_public_keys_json_size );
+
             if ( $self->verify_public_keys ) {
 
                 if ( $res->header("Signature-Input") && $res->header("Signature") ) {
@@ -312,8 +314,6 @@ has public_keys_json => (
                 }
 
             }
-
-            $res->max_body_size( $self->max_public_keys_json_size );
 
             return $res->decoded_content;
         }
