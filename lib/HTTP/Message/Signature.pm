@@ -488,6 +488,8 @@ sub verify( $self, $options = undef ) {
         if (my @digests = $self->headers->header("content-digest") ) {
             my $digests = HTTP::StructuredField->parse_dictionary( join(",", @digests ) );
 
+            # TODO: change this to use Crypt::Digest
+
             my $alg = first { $digests->exists($_) } qw/ sha-512 sha-256 /;
             my $sha = Digest::SHA->new( uc $alg );
             # Note: RFC 9530 the Content-Digest is of the encoded content
