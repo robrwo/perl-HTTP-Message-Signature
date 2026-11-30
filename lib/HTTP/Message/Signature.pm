@@ -415,6 +415,8 @@ has require_tag => (
 
 Returns true if the L</message> has a signature.
 
+Added in v0.2.0.
+
 =cut
 
 sub has_signature($self) {
@@ -459,6 +461,8 @@ Warning will be emitted on failure.
 
 This returns false if the signature check succeeded, or the reason why it failed.
 
+Added in v0.2.0.
+
 Options contains the following:
 
 =over
@@ -481,7 +485,7 @@ When true, a digest of the encoded content is checked against the C<Content-Dige
 
 It is not enabled by default, and is only called for responses, if there is a header.
 
-Added in v0.1.3.
+Added in v0.2.0.
 
 =back
 
