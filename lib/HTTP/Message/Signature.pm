@@ -488,7 +488,7 @@ sub verify( $self, $options = undef ) {
         if (my @digests = $self->headers->header("content-digest") ) {
             my $digests = HTTP::StructuredField->parse_dictionary( join(",", @digests ) );
 
-            my $alg = first { $digests->exists($_) } qw/ sha-512 sha-384 sha-256 /;
+            my $alg = first { $digests->exists($_) } qw/ sha-512 sha-256 /;
             my $sha = Digest::SHA->new( uc $alg );
             # Note: RFC 9530 the Content-Digest is of the encoded content
             $sha->add( $self->message->content );
@@ -685,7 +685,8 @@ The current version of this module does not support multiple signatures.
 
 =head2 Content Digests
 
-Only "sha-256", "sha-384" and "sha-512" algorithms are suppported when checking C<Content-Digest> headers.
+Only the "sha-256" and "sha-512" algorithms are suppported when checking C<Content-Digest> headers.
+However, these are the only active algorithms in L<RFC 9530|https://www.rfc-editor.org/info/rfc9530/>.
 
 =head1 SECURITY CONSIDERATIONS
 
@@ -725,6 +726,8 @@ L<HTTP Message Signatures for automated traffic|https://github.com/webbotauth/dr
 L<RFC 7517: JSON Web Key (JWK)|https://www.rfc-editor.org/info/rfc7517>
 
 L<RFC 9421: HTTP Message Signatures|https://www.rfc-editor.org/info/rfc9421>
+
+L<RFC 9530: Digest Fields|https://www.rfc-editor.org/info/rfc9530/>
 
 L<RFC 9651: Structured Field Values for HTTP|https://www.rfc-editor.org/info/rfc9651>
 
