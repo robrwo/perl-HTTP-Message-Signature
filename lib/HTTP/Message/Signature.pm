@@ -684,8 +684,7 @@ The current version of this module does not support multiple signatures.
 
 =head2 Content Digests
 
-The L</verify> method only checks the signature.
-If the signature includes a C<Content-Digest> header, then the digest of the message body will need to be validated separately.
+Only "sha-256", "sha-384" and "sha-512" algorithms are suppported when checking C<Content-Digest> headers.
 
 =head1 SECURITY CONSIDERATIONS
 
