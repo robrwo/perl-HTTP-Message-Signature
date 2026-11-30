@@ -2,6 +2,12 @@ Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
   [Enhancements]
+  - Added method check_signature that returns the reason for failure, or undef on success.
+    The verify method is now a wrapper around check_signature.
+
+  - The verify and check_signature methods do not die unless there is a fatal error.
+    The verify method will show errors as warnings instead.
+
   - Added option to check content-digests of responses.
 
   [Bug Fixes]

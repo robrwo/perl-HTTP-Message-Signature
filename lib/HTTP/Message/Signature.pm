@@ -433,6 +433,18 @@ sub is_expired( $self, $label = undef ) {
 
 Returns true if the signature was verified.
 
+This is not a wrapper around L</check_signature>.
+
+Warning will be emitted on failure.
+
+=method check_signature
+
+  if ( my $error = $sig->check_signature( \%options ) ) {
+     croak "signature check failed: ${error}";
+  }
+
+This returns false if the signature check succeeded, or the reason why it failed.
+
 Options contains the following:
 
 =over
@@ -466,6 +478,16 @@ The C<label> was passed as the second argument in earlier versions,
 
 sub verify( $self, $options = undef ) {
 
+    if ( my $err = $self->check_signature($options) ) {
+        carp $err;
+        return 0;
+    }
+
+    return 1;
+}
+
+sub check_signature( $self, $options = undef ) {
+
     $options //= {};
     $options = { label => $options } unless is_plain_hashref($options);
 
@@ -473,22 +495,28 @@ sub verify( $self, $options = undef ) {
     my $input = $self->_get_input_from_label($label);
 
     if ( $options->{check_expires} //= 1 ) {
-        croak "signature is expired" if $self->is_expired;
+        return "signature is expired" if $self->is_expired;
     }
 
     if ( $options->{check_created} //= 1 ) {
         my $created = $input->params->get("created");
-        croak "signature is postdated" if $created && $created->value > time;
+        return "signature is postdated" if $created && $created->value > time;
     }
 
     if ( $self->has_require_tag ) {
         my $check = $input->params->get("tag");
         my $tag = $self->require_tag;
-        croak "tag is not '${tag}'" unless $check && $check->value eq $tag;
+        return "tag is not '${tag}'" unless $check && $check->value eq $tag;
     }
 
     if ( $self->is_response && $options->{check_digest} ) {
+
         if (my @digests = $self->headers->header("content-digest") ) {
+
+            unless ( any { $_->value eq "content-digest" } $input->value->@* ) {
+                carp "content-digest is not part of the signature-input";
+            }
+
             my $digests = HTTP::StructuredField->parse_dictionary( join(",", @digests ) );
 
             my $alg = first { $digests->exists($_) } qw/ sha-512 sha-256 /;
@@ -497,11 +525,7 @@ sub verify( $self, $options = undef ) {
             # Note: RFC 9530 the Content-Digest is of the encoded content
             $d->add( $self->message->content );
             unless ( $d->digest eq $digests->get($alg)->value ) {
-                croak "content-digest ${alg} does not match";
-            }
-
-            unless ( any { $_->value eq "content-digest" } $input->value->@* ) {
-                carp "content-digest is not part of the signature-input";
+                return "content-digest ${alg} does not match";
             }
 
         }
@@ -519,7 +543,7 @@ sub verify( $self, $options = undef ) {
     my $kid   = unquote( $keyid->value );
 
     my $key = $self->_get_key($kid)
-      or croak "keyid '${kid}' was not found in the public keys";
+      or return "keyid '${kid}' was not found in the public keys";
 
     # TODO: add support for looking up keys from a cache based on agent URL and key id, and alg
 
@@ -537,7 +561,10 @@ sub verify( $self, $options = undef ) {
 
     my $base = $self->_generate_signature_base($options);
 
-    return $pk->verify_message( $sig, $base, @params );
+    $pk->verify_message( $sig, $base, @params )
+        or return "signature failed";
+
+    return undef;
 }
 
 sub _get_key( $self, $kid ) {
