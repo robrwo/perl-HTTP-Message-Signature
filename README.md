@@ -193,4 +193,8 @@ The Apache License, Version 2.0, January 2004
 
 [RFC 9421: HTTP Message Signatures](https://www.rfc-editor.org/info/rfc9421)
 
+[RFC 9530: Digest Fields](https://www.rfc-editor.org/info/rfc9530/)
+
 [RFC 9651: Structured Field Values for HTTP](https://www.rfc-editor.org/info/rfc9651)
+
+[https://www.iana.org/assignments/http-message-signature](https://www.iana.org/assignments/http-message-signature)
