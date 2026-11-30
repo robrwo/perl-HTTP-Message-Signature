@@ -15,7 +15,7 @@ use HTTP::Request;
 use HTTP::StructuredField v0.0.5;
 use LWP::UserAgent;
 use JSON          qw( decode_json ); # used by CryptX
-use List::Util    1.29 qw( first max pairmap );
+use List::Util    1.29 qw( any first max pairmap );
 use MIME::Base64  qw( decode_base64 );
 use PerlX::Maybe  qw( maybe );
 use Ref::Util     qw( is_blessed_ref is_plain_hashref );
@@ -499,6 +499,11 @@ sub verify( $self, $options = undef ) {
             unless ( $d->digest eq $digests->get($alg)->value ) {
                 croak "content-digest ${alg} does not match";
             }
+
+            unless ( any { $_->value eq "content-digest" } $input->value->@* ) {
+                carp "content-digest is not part of the signature-input";
+            }
+
         }
     }
 
