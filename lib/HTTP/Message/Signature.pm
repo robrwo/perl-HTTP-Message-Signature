@@ -509,28 +509,6 @@ sub check_signature( $self, $options = undef ) {
         return "tag is not '${tag}'" unless $check && $check->value eq $tag;
     }
 
-    if ( $self->is_response && $options->{check_digest} ) {
-
-        if (my @digests = $self->headers->header("content-digest") ) {
-
-            unless ( any { $_->value eq "content-digest" } $input->value->@* ) {
-                carp "content-digest is not part of the signature-input";
-            }
-
-            my $digests = HTTP::StructuredField->parse_dictionary( join(",", @digests ) );
-
-            my $alg = first { $digests->exists($_) } qw/ sha-512 sha-256 /;
-
-            my $d = Crypt::Digest->new( uc $alg =~ s/\-//g );
-            # Note: RFC 9530 the Content-Digest is of the encoded content
-            $d->add( $self->message->content );
-            unless ( $d->digest eq $digests->get($alg)->value ) {
-                return "content-digest ${alg} does not match";
-            }
-
-        }
-    }
-
     state $algs = {
         "ed25519"        => { class => "Crypt::PK::Ed25519", key => { kty => "OKP", crv => "Ed25519" } },
         "rsa-pss-sha512" => { class => "Crypt::PK::RSA", key => { kty => "RSA", alg => "PS512" }, hash => [qw/ SHA512 pss 64 /] },
@@ -563,6 +541,28 @@ sub check_signature( $self, $options = undef ) {
 
     $pk->verify_message( $sig, $base, @params )
         or return "signature failed";
+
+    if ( $self->is_response && $options->{check_digest} ) {
+
+        if (my @digests = $self->headers->header("content-digest") ) {
+
+            unless ( any { $_->value eq "content-digest" } $input->value->@* ) {
+                carp "content-digest is not part of the signature-input";
+            }
+
+            my $digests = HTTP::StructuredField->parse_dictionary( join(",", @digests ) );
+
+            my $alg = first { $digests->exists($_) } qw/ sha-512 sha-256 /;
+
+            my $d = Crypt::Digest->new( uc $alg =~ s/\-//g );
+            # Note: RFC 9530 the Content-Digest is of the encoded content
+            $d->add( $self->message->content );
+            unless ( $d->digest eq $digests->get($alg)->value ) {
+                return "content-digest ${alg} does not match";
+            }
+
+        }
+    }
 
     return undef;
 }
