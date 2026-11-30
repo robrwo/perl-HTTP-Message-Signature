@@ -6,9 +6,9 @@ use v5.24;
 use Moo;
 
 use Carp qw( carp croak );
+use Crypt::Digest;
 use Crypt::PK::Ed25519;
 use Crypt::PK::RSA;
-use Digest::SHA;
 use Hash::Ordered;
 use HTTP::Message 6.41;
 use HTTP::Request;
@@ -488,13 +488,12 @@ sub verify( $self, $options = undef ) {
         if (my @digests = $self->headers->header("content-digest") ) {
             my $digests = HTTP::StructuredField->parse_dictionary( join(",", @digests ) );
 
-            # TODO: change this to use Crypt::Digest
-
             my $alg = first { $digests->exists($_) } qw/ sha-512 sha-256 /;
-            my $sha = Digest::SHA->new( uc $alg );
+
+            my $d = Crypt::Digest->new( uc $alg =~ s/\-//g );
             # Note: RFC 9530 the Content-Digest is of the encoded content
-            $sha->add( $self->message->content );
-            unless ( $sha->digest eq $digests->get($alg)->value ) {
+            $d->add( $self->message->content );
+            unless ( $d->digest eq $digests->get($alg)->value ) {
                 croak "content-digest ${alg} does not match";
             }
         }
