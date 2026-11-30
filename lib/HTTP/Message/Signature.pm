@@ -411,6 +411,20 @@ has require_tag => (
     predicate => 1,
 );
 
+=method has_signature
+
+Returns true if the L</message> has a signature.
+
+=cut
+
+sub has_signature($self) {
+
+    my $headers = $self->headers;
+    return $headers->header('signature-input') # check for this first as per RFC
+        && $headers->header('signature');
+
+}
+
 =method is_expired
 
   $sig->is_expired($label);
@@ -487,6 +501,8 @@ sub verify( $self, $options = undef ) {
 }
 
 sub check_signature( $self, $options = undef ) {
+
+    return "no signature" unless $self->has_signature;
 
     $options //= {};
     $options = { label => $options } unless is_plain_hashref($options);
