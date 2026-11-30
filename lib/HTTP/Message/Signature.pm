@@ -287,7 +287,7 @@ has public_keys_json => (
             [
                 'Accept'     => join( ",", keys $types->%* ),
                 'User-Agent' => sprintf( 'Perl-%s-%s', __PACKAGE__, $VERSION ),
-                'Want-Content-Digest' => 'sha-512=10, sha-384=9, sha-256=8',
+                'Want-Content-Digest' => 'sha-512=10, sha-256=9',
             ]
         );
 
