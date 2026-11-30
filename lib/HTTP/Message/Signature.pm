@@ -285,7 +285,7 @@ has public_keys_json => (
         my $req = HTTP::Request->new(
             GET => $uri,
             [
-                Accept       => join( ",", keys $types->%* ),
+                'Accept'     => join( ",", keys $types->%* ),
                 'User-Agent' => sprintf( 'Perl-%s-%s', __PACKAGE__, $VERSION ),
             ]
         );
