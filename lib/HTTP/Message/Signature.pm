@@ -728,6 +728,8 @@ L<RFC 9421: HTTP Message Signatures|https://www.rfc-editor.org/info/rfc9421>
 
 L<RFC 9651: Structured Field Values for HTTP|https://www.rfc-editor.org/info/rfc9651>
 
+L<https://www.iana.org/assignments/http-message-signature>
+
 =head1 prepend:SUPPORT
 
 Only the latest release of this module will be supported.

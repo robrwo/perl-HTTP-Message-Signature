@@ -7,6 +7,9 @@ Revision history for {{ $dist->name }}:
   [Bug Fixes]
   - Changed key verification code so that it applies the max_public_keys_json_size setting before verifying public keys.
 
+  [Documentation]
+  - Added IANA page to the SEE ALSO section.
+
 v0.1.2    2026-11-28 15:16:14+00:00 Europe/London
   [Bug Fixes]
   - Fixed checks of created and expires paramaters, GH#2.
