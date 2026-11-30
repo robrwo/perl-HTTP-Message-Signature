@@ -371,6 +371,9 @@ has public_keys => (
             splice( $pks->{keys}->@*, $max );
             carp "public_keys truncated to the first ${max} keys";
         }
+
+        # TODO cache keys here, by signature_agent_uri->authority and key id
+
         return $pks;
     },
 );
@@ -499,9 +502,6 @@ sub verify( $self, $options = undef ) {
         }
     }
 
-    my $keyid = $input->params->get("keyid") or croak "no keyid was found in the signature-input";
-    my $kid   = unquote( $keyid->value );
-
     state $algs = {
         "ed25519"        => { class => "Crypt::PK::Ed25519", key => { kty => "OKP", crv => "Ed25519" } },
         "rsa-pss-sha512" => { class => "Crypt::PK::RSA", key => { kty => "RSA", alg => "PS512" }, hash => [qw/ SHA512 pss 64 /] },
@@ -510,7 +510,10 @@ sub verify( $self, $options = undef ) {
     my $alg  = eval { $input->params->get("alg")->value } or croak "missing alg parameter";
     my $meta = $algs->{ $alg } or croak "unsupported algorithm";
 
-    my $key = first { $_->{kid} eq $kid } $self->public_keys->{keys}->@*
+    my $keyid = $input->params->get("keyid") or croak "no keyid was found in the signature-input";
+    my $kid   = unquote( $keyid->value );
+
+    my $key = $self->_get_key($kid)
       or croak "keyid '${kid}' was not found in the public keys";
 
     # TODO: add support for looking up keys from a cache based on agent URL and key id, and alg
@@ -530,6 +533,12 @@ sub verify( $self, $options = undef ) {
     my $base = $self->_generate_signature_base($options);
 
     return $pk->verify_message( $sig, $base, @params );
+}
+
+sub _get_key( $self, $kid ) {
+
+    return first { $_->{kid} eq $kid } $self->public_keys->{keys}->@*;
+
 }
 
 sub _get_default_label($self) {
