@@ -5,7 +5,7 @@ Revision history for {{ $dist->name }}:
   - Added option to check content-digests of responses.
 
   [Bug Fixes]
-  - Changed to code so that it applies the max_public_keys_json_size setting before verifying public keys.
+  - Changed key verification code so that it applies the max_public_keys_json_size setting before verifying public keys.
 
 v0.1.2    2026-11-28 15:16:14+00:00 Europe/London
   [Bug Fixes]
