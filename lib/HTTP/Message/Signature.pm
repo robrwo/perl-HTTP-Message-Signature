@@ -199,7 +199,7 @@ has signature_agent => (
         }
         if ( $agent =~ /\A [a-z\*][a-z0-1_\-\.\*]* = /ax ) {
             my ($key) = $self->headers->header("signature-agent-key") || $self->signature_labels;
-            my $agents = HTTP::StructuredField->parse_dictionary(  $agent );
+            my $agents = HTTP::StructuredField->parse_dictionary( $agent );
             $agent = $agents->get( unquote($key) )->value;
         }
         return $agent;
