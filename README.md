@@ -60,10 +60,17 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 
 # RECENT CHANGES
 
-Changes for version v0.1.2 (2026-11-28)
+Changes for version v0.2.0 (2026-11-30)
 
+- Enhancements
+    - Added has\_signature method.
+    - Added method check\_signature that returns the reason for failure, or undef on success. The verify method is now a wrapper around check\_signature.
+    - The verify and check\_signature methods do not die unless there is a fatal error. The verify method will show errors as warnings instead.
+    - Added option to check content-digests of responses.
 - Bug Fixes
-    - Fixed checks of created and expires paramaters, GH#2.
+    - Changed key verification code so that it applies the max\_public\_keys\_json\_size setting before verifying public keys.
+- Documentation
+    - Added IANA page to the SEE ALSO section.
 
 See the `Changes` file for more details.
 
