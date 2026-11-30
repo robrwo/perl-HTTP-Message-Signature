@@ -8,6 +8,7 @@ use Moo;
 use Carp qw( carp croak );
 use Crypt::PK::Ed25519;
 use Crypt::PK::RSA;
+use Digest::SHA;
 use Hash::Ordered;
 use HTTP::Message 6.41;
 use HTTP::Request;
@@ -306,7 +307,7 @@ has public_keys_json => (
                         public_keys_json => $res->decoded_content,
                     );
 
-                    $check->verify or croak "signatures-directory was not signed";
+                    $check->verify( { check_digest => 1 } ) or croak "signatures-directory was not signed";
 
                 }
                 else {
@@ -444,6 +445,14 @@ When true (by default), the expiration is checked.
 
 When true (by default), the created time is checked.
 
+=item C<check_digest>
+
+When true, a digest of the encoded content is checked against the C<Content-Digest> header, if there is one.
+
+It is not enabled by default, and is only called for responses, if there is a header.
+
+Added in v0.1.3.
+
 =back
 
 Note: C<\%options> were added in v0.1.0.
@@ -472,6 +481,20 @@ sub verify( $self, $options = undef ) {
         my $check = $input->params->get("tag");
         my $tag = $self->require_tag;
         croak "tag is not '${tag}'" unless $check && $check->value eq $tag;
+    }
+
+    if ( $self->is_response && $options->{check_digest} ) {
+        if (my @digests = $self->headers->header("content-digest") ) {
+            my $digests = HTTP::StructuredField->parse_dictionary( join(",", @digests ) );
+
+            my $alg = first { $digests->exists($_) } qw/ sha-512 sha-384 sha-256 /;
+            my $sha = Digest::SHA->new( uc $alg );
+            # Note: RFC 9530 the Content-Digest is of the encoded content
+            $sha->add( $self->message->content );
+            unless ( $sha->digest eq $digests->get($alg)->value ) {
+                croak "content-digest ${alg} does not match";
+            }
+        }
     }
 
     my $keyid = $input->params->get("keyid") or croak "no keyid was found in the signature-input";
