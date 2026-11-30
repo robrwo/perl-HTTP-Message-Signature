@@ -735,7 +735,7 @@ sub BUILDARGS( $, @args ) {
 
 =head2 Signature Algorithms
 
-The current version only supports the "ed25519" and "rsa-pss-sha512" algorithms.
+The current version only supports the C<ed25519> and C<rsa-pss-sha512> algorithms.
 
 =head2 Missing Signature-Agent headers
 
@@ -747,7 +747,7 @@ The current version of this module does not support multiple signatures.
 
 =head2 Content Digests
 
-Only the "sha-256" and "sha-512" algorithms are suppported when checking C<Content-Digest> headers.
+Only the C<sha-256> and C<sha-512> algorithms are supported when checking C<Content-Digest> headers.
 However, these are the only active algorithms in L<RFC 9530|https://www.rfc-editor.org/info/rfc9530/>.
 
 =head1 SECURITY CONSIDERATIONS
@@ -811,7 +811,7 @@ then see F<SECURITY.md> for instructions how to report security vulnerabilities.
 
 =begin :prelude
 
-=for stopwords Auth JWK pss rsa sha512
+=for stopwords Auth JWK
 
 =end :prelude
 
