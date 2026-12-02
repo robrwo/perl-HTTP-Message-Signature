@@ -58,6 +58,15 @@ catch (e) {
 
 This module supports verifying HTTP Message Signatures (RFC 9421), notably those used for Web Bot Authentication.
 
+# RECENT CHANGES
+
+Changes for version v0.2.1 (2026-12-02)
+
+- Documentation
+    - Added a note about Server Configuration to SECURITY CONSIDERATIONS.
+
+See the `Changes` file for more details.
+
 # REQUIREMENTS
 
 This module lists the following modules as runtime dependencies:
@@ -135,6 +144,12 @@ If you want to change these, you should pass a configured [LWP::UserAgent](https
 - ["max\_public\_keys\_json\_size"](#max_public_keys_json_size) is used to limit the decompressed size of downloaded public keys.
 - ["max\_keys"](#max_keys) is used to limit the number of keys in the decoded ["public\_keys"](#public_keys).
 - ["verify\_public\_keys"](#verify_public_keys) can be used to enable signature checks when downloading public keys.
+
+## Server Configuration
+
+This code trusts that the request being validated is for the correct host.
+
+If your web server is misconfigured to accept requests for any host, then it can accept replayed signatures for a different host.
 
 # SUPPORT
 

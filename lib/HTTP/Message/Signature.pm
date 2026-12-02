@@ -779,6 +779,12 @@ L</verify_public_keys> can be used to enable signature checks when downloading p
 
 =back
 
+=head2 Server Configuration
+
+This code trusts that the request being validated is for the correct host.
+
+If your web server is misconfigured to accept requests for any host, then it can accept replayed signatures for a different host.
+
 =head1 SEE ALSO
 
 L<Web Bot Auth|https://datatracker.ietf.org/wg/webbotauth/about/>
