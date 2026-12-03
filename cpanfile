@@ -65,6 +65,7 @@ on 'configure' => sub {
 on 'configure' => sub {
   suggests "Cpanel::JSON::XS" => "4.82";
   suggests "HTTP::Message" => "7.01";
+  suggests "HTTP::StructuredField" => "v0.0.6";
   suggests "Plack::Request" => "1.0057";
   suggests "String::Util" => "1.36";
 };

@@ -60,7 +60,7 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 
 # RECENT CHANGES
 
-Changes for version v0.2.1 (2026-12-02)
+Changes for version v0.2.1 (2026-12-03)
 
 - Documentation
     - Added a note about Server Configuration to SECURITY CONSIDERATIONS.
