@@ -1,6 +1,9 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+  [Enhancements]
+  - Increased the suggested version of HTTP::StructuredField.
+
   [Security]
   - Escape external key ids and parameter names that are passed into error messages. (CVE-2026-147788)
 

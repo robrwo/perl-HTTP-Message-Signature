@@ -62,6 +62,8 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 
 Changes for version v0.2.1 (2026-12-08)
 
+- Enhancements
+    - Increased the suggested version of HTTP::StructuredField.
 - Security
     - Escape external key ids and parameter names that are passed into error messages. (CVE-2026-147788)
 - Documentation
