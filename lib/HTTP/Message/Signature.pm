@@ -5,6 +5,7 @@ package HTTP::Message::Signature;
 use v5.24;
 use Moo;
 
+use B qw( perlstring );
 use Carp qw( carp croak );
 use Crypt::Digest;
 use Crypt::PK::Ed25519;
@@ -539,14 +540,15 @@ sub check_signature( $self, $options = undef ) {
 
     my $keyid = $input->params->get("keyid") or croak "no keyid was found in the signature-input";
     my $kid   = unquote( $keyid->value );
+    my $kidps = perlstring($kid);
 
     my $key = $self->_get_key($kid)
-      or return "keyid '${kid}' was not found in the public keys";
+      or return "keyid ${kidps} was not found in the public keys";
 
     # TODO: add support for looking up keys from a cache based on agent URL and key id, and alg
 
     for my $field ( keys $meta->{key}->%* ) {
-        $key->{$field} eq $meta->{key}{$field} or croak "keyid ${kid} is incompatible with ${alg}";
+        $key->{$field} eq $meta->{key}{$field} or croak "keyid ${kidps} is incompatible with ${alg}";
     }
 
     my $class = $meta->{class};
@@ -683,7 +685,10 @@ sub _get_derived_field( $self, $field, $options ) {
                 if ( my ($key) = $params->keys ) {
                     # Note: RFC 9421 Sec 2.2.8 says named parameters with multiple values must not be included
                     my @values = $message->uri->query_param($key);
-                    croak "multipe query-param values for '${key}'" if @values > 1;
+                    if ( @values > 1 ) {
+                        my $keyps = perlstring($key);
+                        croak "multipe query-param values for '${keyps}'";
+                    }
                     return $values[0];
                 }
         }

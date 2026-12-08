@@ -60,8 +60,10 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 
 # RECENT CHANGES
 
-Changes for version v0.2.1 (2026-12-03)
+Changes for version v0.2.1 (2026-12-08)
 
+- Security
+    - Hardening: escape external key ids and parameter names that are passed into error messages.
 - Documentation
     - Added a note about Server Configuration to SECURITY CONSIDERATIONS.
 
@@ -71,6 +73,7 @@ See the `Changes` file for more details.
 
 This module lists the following modules as runtime dependencies:
 
+- [B](https://metacpan.org/pod/B)
 - [Carp](https://metacpan.org/pod/Carp)
 - [Crypt::Digest](https://metacpan.org/pod/Crypt%3A%3ADigest)
 - [Crypt::PK::Ed25519](https://metacpan.org/pod/Crypt%3A%3APK%3A%3AEd25519)

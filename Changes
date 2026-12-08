@@ -1,6 +1,9 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+  [Security]
+  - Hardening: escape external key ids and parameter names that are passed into error messages.
+
   [Documentation]
   - Added a note about Server Configuration to SECURITY CONSIDERATIONS.
 
