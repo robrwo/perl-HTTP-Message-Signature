@@ -63,9 +63,10 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 Changes for version v0.2.1 (2026-12-08)
 
 - Security
-    - Hardening: escape external key ids and parameter names that are passed into error messages.
+    - Escape external key ids and parameter names that are passed into error messages. (CVE-2026-147788)
 - Documentation
     - Added a note about Server Configuration to SECURITY CONSIDERATIONS.
+    - Updated Changes for v0.2.0 with CVE.
 
 See the `Changes` file for more details.
 
