@@ -60,10 +60,14 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 
 # RECENT CHANGES
 
-Changes for version v0.2.1 (2026-12-08)
+Changes for version v0.2.1 (2026-12-09)
 
 - Enhancements
     - Increased the suggested version of HTTP::StructuredField.
+    - Updated the code to show the error when verify\_public\_keys is enabled but fails.
+    - Improve handling of messages with multiple signatures.
+- Bug Fixes
+    - Fixed algorithm selection when verifying content digests.
 - Security
     - Escape external key ids and parameter names that are passed into error messages. (CVE-2026-147788)
 - Documentation
@@ -83,7 +87,7 @@ This module lists the following modules as runtime dependencies:
 - [Crypt::PK::RSA](https://metacpan.org/pod/Crypt%3A%3APK%3A%3ARSA)
 - [HTTP::Message](https://metacpan.org/pod/HTTP%3A%3AMessage) version 6.41 or later
 - [HTTP::Request](https://metacpan.org/pod/HTTP%3A%3ARequest)
-- [HTTP::StructuredField](https://metacpan.org/pod/HTTP%3A%3AStructuredField) version v0.0.5 or later
+- [HTTP::StructuredField](https://metacpan.org/pod/HTTP%3A%3AStructuredField) version v0.0.9 or later
 - [Hash::Ordered](https://metacpan.org/pod/Hash%3A%3AOrdered)
 - [JSON](https://metacpan.org/pod/JSON)
 - [LWP::UserAgent](https://metacpan.org/pod/LWP%3A%3AUserAgent)
