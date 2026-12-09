@@ -58,24 +58,6 @@ catch (e) {
 
 This module supports verifying HTTP Message Signatures (RFC 9421), notably those used for Web Bot Authentication.
 
-# RECENT CHANGES
-
-Changes for version v0.2.1 (2026-12-09)
-
-- Enhancements
-    - Increased the suggested version of HTTP::StructuredField.
-    - Updated the code to show the error when verify\_public\_keys is enabled but fails.
-    - Improve handling of messages with multiple signatures.
-- Bug Fixes
-    - Fixed algorithm selection when verifying content digests.
-- Security
-    - Escape external key ids and parameter names that are passed into error messages. (CVE-2026-147788)
-- Documentation
-    - Added a note about Server Configuration to SECURITY CONSIDERATIONS.
-    - Updated Changes for v0.2.0 with CVE.
-
-See the `Changes` file for more details.
-
 # REQUIREMENTS
 
 This module lists the following modules as runtime dependencies:
