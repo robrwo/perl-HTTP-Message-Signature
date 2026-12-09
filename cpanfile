@@ -8,7 +8,7 @@ requires "Crypt::PK::Ed25519" => "0";
 requires "Crypt::PK::RSA" => "0";
 requires "HTTP::Message" => "6.41";
 requires "HTTP::Request" => "0";
-requires "HTTP::StructuredField" => "v0.0.5";
+requires "HTTP::StructuredField" => "v0.0.9";
 requires "Hash::Ordered" => "0";
 requires "JSON" => "0";
 requires "LWP::UserAgent" => "0";
@@ -66,7 +66,6 @@ on 'configure' => sub {
 on 'configure' => sub {
   suggests "Cpanel::JSON::XS" => "4.82";
   suggests "HTTP::Message" => "7.01";
-  suggests "HTTP::StructuredField" => "v0.0.8";
   suggests "Plack::Request" => "1.0057";
   suggests "String::Util" => "1.36";
 };
