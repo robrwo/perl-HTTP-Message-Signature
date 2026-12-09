@@ -13,7 +13,7 @@ use Crypt::PK::RSA;
 use Hash::Ordered;
 use HTTP::Message 6.41;
 use HTTP::Request;
-use HTTP::StructuredField v0.0.5;
+use HTTP::StructuredField v0.0.9;
 use LWP::UserAgent;
 use JSON          qw( decode_json ); # used by CryptX
 use List::Util    1.29 qw( any first max pairmap );
