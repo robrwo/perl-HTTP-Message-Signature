@@ -578,7 +578,7 @@ sub check_signature( $self, $options = undef ) {
 
             my $alg = first { $digests->exists($_) } qw/ sha-512 sha-256 /;
 
-            my $d = Crypt::Digest->new( uc $alg =~ s/\-//g );
+            my $d = Crypt::Digest->new( uc( $alg =~ s/\-//gr ) );
             # Note: RFC 9530 the Content-Digest is of the encoded content
             $d->add( $self->message->content );
             unless ( $d->digest eq $digests->get($alg)->value ) {

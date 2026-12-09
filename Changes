@@ -6,6 +6,9 @@ Revision history for {{ $dist->name }}:
 
   - Updated the code to show the error when verify_public_keys is enabled but fails.
 
+  [Bug Fixes]
+  - Fixed algorithm selection when verifying content digests.
+
   [Security]
   - Escape external key ids and parameter names that are passed into error messages. (CVE-2026-147788)
 
