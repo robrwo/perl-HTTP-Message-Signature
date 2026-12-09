@@ -486,7 +486,7 @@ When true (by default), the created time is checked.
 
 When true, a digest of the encoded content is checked against the C<Content-Digest> header, if there is one.
 
-It is not enabled by default, and is only called for responses, if there is a header.
+It is not enabled by default, and is only called for responses, if there is a C<Signature-Input> header.
 
 Added in v0.2.0.
 

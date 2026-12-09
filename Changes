@@ -1,6 +1,8 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+  [Documentation]
+  - Fixed typo.
 
 v0.2.1    2026-12-09 12:54:26+00:00 Europe/London
   [Enhancements]
