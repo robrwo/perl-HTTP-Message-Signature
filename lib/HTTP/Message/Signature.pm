@@ -309,7 +309,9 @@ has public_keys_json => (
                         public_keys_json => $res->decoded_content,
                     );
 
-                    $check->verify( { check_digest => 1 } ) or croak "signatures-directory was not signed";
+                    if ( my $err = $check->check_signature( { check_digest => 1 } ) ) {
+                        croak "signatures-directory: ${err}";
+                    }
 
                 }
                 else {

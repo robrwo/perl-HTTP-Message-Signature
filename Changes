@@ -4,6 +4,8 @@ Revision history for {{ $dist->name }}:
   [Enhancements]
   - Increased the suggested version of HTTP::StructuredField.
 
+  - Updated the code to show the error when verify_public_keys is enabled but fails.
+
   [Security]
   - Escape external key ids and parameter names that are passed into error messages. (CVE-2026-147788)
 
