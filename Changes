@@ -6,6 +6,8 @@ Revision history for {{ $dist->name }}:
 
   - Updated the code to show the error when verify_public_keys is enabled but fails.
 
+  - Improve handling of messages with multiple signatures.
+
   [Bug Fixes]
   - Fixed algorithm selection when verifying content digests.
 

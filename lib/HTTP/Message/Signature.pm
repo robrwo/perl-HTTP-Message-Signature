@@ -655,11 +655,8 @@ sub _generate_signature_base( $self, $options ) {
 
     }
 
-    my $header = $self->headers->header("signature-input");
-    croak "unexpected signature-input" unless substr( $header, 0, length($label) + 1 ) eq "${label}=";
-    my $params = substr( $header, length($label) + 1 );
-    _process_header_field( '"@signature-params"' => $params );
-
+    my $header = $self->signature_input->get($label);
+    _process_header_field( '"@signature-params"' => $header->serialize );
     return join( "\n", @buffer );
 }
 
