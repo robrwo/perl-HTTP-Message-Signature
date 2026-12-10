@@ -15,6 +15,8 @@ See also ["KNOWN ISSUES"](#known-issues) and ["SECURITY CONSIDERATIONS"](#securi
 ```perl
 use HTTP::Message::Signature;
 
+use Syntax::Keyword::Try;
+
 # To verify a request
 
 try {
@@ -33,6 +35,7 @@ catch ($e) {
 
 # To verify a response
 
+use HTTP::Request;
 use LWP::UserAgent;
 
 my $agent    = LWP::UserAgent->new(...);
@@ -68,6 +71,7 @@ Changes for version v0.2.2 (2026-12-10)
     - Check that the signature-input header has an inner list.
 - Documentation
     - Fixed typo.
+    - Added imports to the SYNOPSIS.
 
 See the `Changes` file for more details.
 

@@ -11,6 +11,8 @@ Revision history for {{ $dist->name }}:
   [Documentation]
   - Fixed typo.
 
+  - Added imports to the SYNOPSIS.
+
 v0.2.1    2026-12-09 12:54:26+00:00 Europe/London
   [Enhancements]
   - Increased the suggested version of HTTP::StructuredField.

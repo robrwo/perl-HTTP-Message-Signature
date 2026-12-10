@@ -39,6 +39,8 @@ our $VERSION = 'v0.2.2';
 
     use HTTP::Message::Signature;
 
+    use Syntax::Keyword::Try;
+
     # To verify a request
 
     try {
@@ -57,6 +59,7 @@ our $VERSION = 'v0.2.2';
 
     # To verify a response
 
+    use HTTP::Request;
     use LWP::UserAgent;
 
     my $agent    = LWP::UserAgent->new(...);
