@@ -1,6 +1,9 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+  [Bug Fixes]
+  - Check that signatures and content-digest headers use byte sequences.
+
   [Documentation]
   - Fixed typo.
 

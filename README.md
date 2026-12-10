@@ -60,8 +60,10 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 
 # RECENT CHANGES
 
-Changes for version v0.2.2 (2026-12-09)
+Changes for version v0.2.2 (2026-12-10)
 
+- Bug Fixes
+    - Check that signatures and content-digest headers use byte sequences.
 - Documentation
     - Fixed typo.
 

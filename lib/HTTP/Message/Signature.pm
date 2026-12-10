@@ -559,11 +559,12 @@ sub check_signature( $self, $options = undef ) {
 
     my $pk = $class->new($key);
 
-    my $sig = $self->signature_header->get($label)->value;
+    my $sig = $self->signature_header->get($label);
+    return "expected byte sequence for signature" unless $sig->is_byteseq;
 
     my $base = $self->_generate_signature_base($options);
 
-    $pk->verify_message( $sig, $base, @params )
+    $pk->verify_message( $sig->value, $base, @params )
         or return "signature failed";
 
     if ( $self->is_response && $options->{check_digest} ) {
@@ -577,11 +578,13 @@ sub check_signature( $self, $options = undef ) {
             my $digests = HTTP::StructuredField->parse_dictionary( join(",", @digests ) );
 
             my $alg = first { $digests->exists($_) } qw/ sha-512 sha-256 /;
+            my $dig = $digests->get($alg);
+            return "expected byte sequence for digest" unless $dig->is_byteseq;
 
             my $d = Crypt::Digest->new( uc( $alg =~ s/\-//gr ) );
             # Note: RFC 9530 the Content-Digest is of the encoded content
             $d->add( $self->message->content );
-            unless ( $d->digest eq $digests->get($alg)->value ) {
+            unless ( $d->digest eq $dig->value ) {
                 return "content-digest ${alg} does not match";
             }
 
