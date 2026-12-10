@@ -610,6 +610,7 @@ sub _get_default_label($self) {
 
 sub _get_input_from_label( $self, $label ) {
     my $input = $self->signature_input->get($label) or croak "signature-input label ${label} was not found";
+    croak "expected inner list for signature-input label ${label}" unless $input->is_inner_list;
     return $input;
 }
 

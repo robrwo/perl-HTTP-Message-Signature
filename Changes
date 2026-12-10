@@ -6,6 +6,8 @@ Revision history for {{ $dist->name }}:
 
   - Check that signature-agent header returns a string or token.
 
+  - Check that the signature-input header has an inner list.
+
   [Documentation]
   - Fixed typo.
 
