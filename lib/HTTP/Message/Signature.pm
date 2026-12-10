@@ -200,9 +200,11 @@ has signature_agent => (
             return $self->request->uri;
         }
         if ( $agent =~ /\A [a-z\*][a-z0-1_\-\.\*]* = /ax ) {
-            my ($key) = $self->headers->header("signature-agent-key") || $self->signature_labels;
+            my $key = $self->headers->header("signature-agent-key") || $self->_get_default_label ;
             my $agents = HTTP::StructuredField->parse_dictionary( $agent );
-            $agent = $agents->get( unquote($key) )->value;
+            $agent = $agents->get( unquote($key) );
+            croak "expected string or token" unless $agent->is_string || $agent->is_token;
+            return $agent->value;
         }
         return $agent;
     }

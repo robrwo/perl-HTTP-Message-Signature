@@ -64,6 +64,7 @@ Changes for version v0.2.2 (2026-12-10)
 
 - Bug Fixes
     - Check that signatures and content-digest headers use byte sequences.
+    - Check that signature-agent header returns a string or token.
 - Documentation
     - Fixed typo.
 
