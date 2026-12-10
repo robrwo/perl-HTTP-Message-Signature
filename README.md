@@ -61,20 +61,6 @@ catch (e) {
 
 This module supports verifying HTTP Message Signatures (RFC 9421), notably those used for Web Bot Authentication.
 
-# RECENT CHANGES
-
-Changes for version v0.2.2 (2026-12-10)
-
-- Bug Fixes
-    - Check that signatures and content-digest headers use byte sequences.
-    - Check that signature-agent header returns a string or token.
-    - Check that the signature-input header has an inner list.
-- Documentation
-    - Fixed typo.
-    - Added imports to the SYNOPSIS.
-
-See the `Changes` file for more details.
-
 # REQUIREMENTS
 
 This module lists the following modules as runtime dependencies:
