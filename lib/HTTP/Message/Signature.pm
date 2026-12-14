@@ -7,7 +7,7 @@ use Moo;
 
 use B qw( perlstring );
 use Carp qw( carp croak );
-use Crypt::Digest;
+use Crypt::Digest 0.067;
 use Crypt::PK::Ed25519;
 use Crypt::PK::RSA;
 use Hash::Ordered;
