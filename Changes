@@ -4,6 +4,8 @@ Revision history for {{ $dist->name }}:
   [Documentation]
   - Added SBOM.
 
+  - Added x_security_contact to the distribution metadata.
+
 v0.2.3    2026-12-14 22:14:57+00:00 Europe/London
   [Bug Fixes]
   - Remove unused prerequisite.

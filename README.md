@@ -63,10 +63,11 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 
 # RECENT CHANGES
 
-Changes for version v0.2.4 (2026-12-15)
+Changes for version v0.2.4 (2026-12-16)
 
 - Documentation
     - Added SBOM.
+    - Added x\_security\_contact to the distribution metadata.
 
 See the `Changes` file for more details.
 
