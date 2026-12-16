@@ -67,6 +67,7 @@ Changes for version v0.2.4 (2026-12-16)
 
 - Security
     - The check\_expires option always checked the expiration for the default signature label. (CVE-2026-154241)
+    - The options hashref was modified by the check\_signature method, potentially overwriting state. (CVE-2026-154239)
 - Documentation
     - Added SBOM.
     - Added x\_security\_contact to the distribution metadata.

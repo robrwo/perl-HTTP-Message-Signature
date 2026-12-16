@@ -512,21 +512,22 @@ sub verify( $self, $options = undef ) {
     return 1;
 }
 
-sub check_signature( $self, $options = undef ) {
+sub check_signature( $self, $opts = undef ) {
 
     return "no signature" unless $self->has_signature;
 
-    $options //= {};
-    $options = { label => $options } unless is_plain_hashref($options);
+    $opts //= {};
 
-    my $label = $options->{label} //= $self->_get_default_label;
+    my %options = is_plain_hashref($opts) ? $opts->%* : ( label => $opts );
+
+    my $label = $options{label} //= $self->_get_default_label;
     my $input = $self->_get_input_from_label($label);
 
-    if ( $options->{check_expires} //= 1 ) {
+    if ( $options{check_expires} //= 1 ) {
         return "signature is expired" if $self->is_expired($label);
     }
 
-    if ( $options->{check_created} //= 1 ) {
+    if ( $options{check_created} //= 1 ) {
         my $created = $input->params->get("created");
         return "signature is postdated" if $created && $created->value > time;
     }
@@ -567,12 +568,12 @@ sub check_signature( $self, $options = undef ) {
     my $sig = $self->signature_header->get($label);
     return "expected byte sequence for signature" unless $sig->is_byteseq;
 
-    my $base = $self->_generate_signature_base($options);
+    my $base = $self->_generate_signature_base(\%options);
 
     $pk->verify_message( $sig->value, $base, @params )
         or return "signature failed";
 
-    if ( $self->is_response && $options->{check_digest} ) {
+    if ( $self->is_response && $options{check_digest} ) {
 
         if (my @digests = $self->headers->header("content-digest") ) {
 
