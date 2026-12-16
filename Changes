@@ -4,6 +4,8 @@ Revision history for {{ $dist->name }}:
   [Security]
   - The check_expires option always checked the expiration for the default signature label. (CVE-2026-154241)
 
+  - The field names were not validated as strings or tokens. (CVE-2026-154240)
+
   - The options hashref was modified by the check_signature method, potentially overwriting state. (CVE-2026-154239)
 
   [Documentation]

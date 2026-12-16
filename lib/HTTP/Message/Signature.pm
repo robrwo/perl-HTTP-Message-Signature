@@ -641,6 +641,10 @@ sub _generate_signature_base( $self, $options ) {
 
     for my $field ( $input->value->@* ) {
 
+        unless ($field->is_string || $field->is_token) {
+            croak "the field list contains malformed field names";
+        }
+
         my $name = unquote($field->value, braces => 1 );
         if ( substr($name, 0, 1) eq '@' ) {
             _process_header_field( $self->_get_derived_field( $field, $options ) );
