@@ -16,6 +16,8 @@ Revision history for {{ $dist->name }}:
   [Tests]
   - Disabled the META.yml author tests, since they can only test up to version 1.4 of the spec.
 
+  - Updated the file portability tests to allow the SBOM.
+
 v0.2.3    2026-12-14 22:14:57+00:00 Europe/London
   [Bug Fixes]
   - Remove unused prerequisite.

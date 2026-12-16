@@ -74,6 +74,7 @@ Changes for version v0.2.4 (2026-12-16)
     - Added x\_security\_contact to the distribution metadata.
 - Tests
     - Disabled the META.yml author tests, since they can only test up to version 1.4 of the spec.
+    - Updated the file portability tests to allow the SBOM.
 
 See the `Changes` file for more details.
 
