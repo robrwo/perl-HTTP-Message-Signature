@@ -523,7 +523,7 @@ sub check_signature( $self, $options = undef ) {
     my $input = $self->_get_input_from_label($label);
 
     if ( $options->{check_expires} //= 1 ) {
-        return "signature is expired" if $self->is_expired;
+        return "signature is expired" if $self->is_expired($label);
     }
 
     if ( $options->{check_created} //= 1 ) {

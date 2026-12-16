@@ -65,6 +65,8 @@ This module supports verifying HTTP Message Signatures (RFC 9421), notably those
 
 Changes for version v0.2.4 (2026-12-16)
 
+- Security
+    - The check\_expires option always checked the expiration for the default signature label. (CVE-2026-154241)
 - Documentation
     - Added SBOM.
     - Added x\_security\_contact to the distribution metadata.
