@@ -1,6 +1,8 @@
 Revision history for {{ $dist->name }}:
 
 {{$NEXT}}
+
+v0.2.4    2026-12-16 18:04:35+00:00 Europe/London
   [Security]
   - The check_expires option always checked the expiration for the default signature label. (CVE-2026-154241)
 
