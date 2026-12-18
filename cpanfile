@@ -28,6 +28,7 @@ requires "namespace::autoclean" => "0";
 requires "perl" => "v5.24.0";
 recommends "Crypt::Digest" => "0.092";
 recommends "JSON::XS" => "4.06";
+recommends "LWP::UserAgent" => "6.83";
 recommends "Plack::Request" => "0.99";
 recommends "Ref::Util::XS" => "0";
 recommends "Type::Tiny::XS" => "0";
